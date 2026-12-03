@@ -1,0 +1,3467 @@
+[
+  {
+    "scientific_name": "Solanum nigrum",
+    "common_name": "Black Nightshade",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small shrub with white flowers and small black berries."
+  },
+  {
+    "scientific_name": "Dracaena marginata",
+    "common_name": "Dragon Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Slender trunk topped with thin, red-edged sword leaves."
+  },
+  {
+    "scientific_name": "Phalaenopsis 'Pink Stripe'",
+    "common_name": "Pink Moth Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Cultivated orchid featuring pink petals with darker vein-like stripes."
+  },
+  {
+    "scientific_name": "Litsea glutinosa",
+    "common_name": "Pasau",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree whose leaves are used as a flavoring or mucilage source."
+  },
+  {
+    "scientific_name": "Toona calantas",
+    "common_name": "Kalantas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with aromatic reddish wood used for cigar boxes and carving."
+  },
+  {
+    "scientific_name": "Alocasia reginula",
+    "common_name": "Black Velvet",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Known as \"Black Velvet,\" featuring dark, velvety leaves with silver veins."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00ef\u00bf\u00bda Carmen'",
+    "common_name": "",
+    "local_name": "",
+    "danger_level": "caution",
+    "description": ""
+  },
+  {
+    "scientific_name": "Clitoria ternatea",
+    "common_name": "Butterfly Pea",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A climbing vine featuring vivid blue, funnel-shaped flowers."
+  },
+  {
+    "scientific_name": "Ananas comosus",
+    "common_name": "Pinya",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Stemless plant with a rosette of stiff, spiny-edged leaves and a large fruit."
+  },
+  {
+    "scientific_name": "Physalis angulata",
+    "common_name": "Wild Tomato",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Herb with balloon-like husks containing a single berry."
+  },
+  {
+    "scientific_name": "Ocimum basilicum",
+    "common_name": "Basil",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fragrant herb with green, oval leaves and small white/purple flowers."
+  },
+  {
+    "scientific_name": "Brassica oleracea",
+    "common_name": "Repolyo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing herb with thick, overlapping leaves forming a dense head."
+  },
+  {
+    "scientific_name": "Phalaenopsis 'White Hybrid'",
+    "common_name": "White Moth Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Common cultivated orchid with large, long-lasting white blooms."
+  },
+  {
+    "scientific_name": "Wodyetia bifurcata",
+    "common_name": "Foxtail Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Palm with bushy fronds that resemble a fox's tail."
+  },
+  {
+    "scientific_name": "Cupaniopsis anacardioides",
+    "common_name": "Carrotwood",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with leathery, compound leaves and small greenish flowers.+2"
+  },
+  {
+    "scientific_name": "Cyperus alternifolius",
+    "common_name": "Umbrella Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A grass-like plant with stems topped by a \"ribbed\" umbrella of leaves."
+  },
+  {
+    "scientific_name": "Aglaonema 'Red Valentine'",
+    "common_name": "Red Aglaonema",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Ornamental plant featuring striking red and green variegated leaves."
+  },
+  {
+    "scientific_name": "Thunbergia erecta",
+    "common_name": "King's Mantle",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small shrub with dark green leaves and purple tube flowers."
+  },
+  {
+    "scientific_name": "Vigna unguiculata",
+    "common_name": "Paayap",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with trifoliate leaves and long, slender pods."
+  },
+  {
+    "scientific_name": "Bambusa spinosa",
+    "common_name": "Kawayan Tinik",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tall bamboo with dense, thorny branches at the base."
+  },
+  {
+    "scientific_name": "Imperata cylindrica",
+    "common_name": "Cogon",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Perennial grass with sharp, upright leaves and fluffy white seed heads."
+  },
+  {
+    "scientific_name": "Annona squamosa",
+    "common_name": "Atis",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small tree with greenish, knobby-skinned sweet fruits."
+  },
+  {
+    "scientific_name": "Thymus vulgaris",
+    "common_name": "Thyme",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small, woody perennial herb with tiny, highly aromatic leaves."
+  },
+  {
+    "scientific_name": "Juniperus chinensis",
+    "common_name": "Chinese Juniper",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A shrub or small tree with needle-like or scale-like leaves."
+  },
+  {
+    "scientific_name": "Corchorus olitorius",
+    "common_name": "Saluyot",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Slim herb with serrated leaves and small yellow flowers."
+  },
+  {
+    "scientific_name": "Spondias dulcis",
+    "common_name": "Kedondong",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Kedondong; produces oval fruits used in pickles or eaten fresh."
+  },
+  {
+    "scientific_name": "Albizia lebbeck",
+    "common_name": "Woman's Tongue",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A shade tree with bipinnate leaves and \"powderpuff\" flowers."
+  },
+  {
+    "scientific_name": "Pachyphytum oviferum",
+    "common_name": "Moonstones",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent with extremely thick, rounded, pebble-like pale blue or pink leaves."
+  },
+  {
+    "scientific_name": "Dendrolobium quinquepetalum",
+    "common_name": "Yellow Broom",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small native shrub with white flowers."
+  },
+  {
+    "scientific_name": "Gladiolus spp.",
+    "common_name": "Gladiolus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall flower spikes with funnel-shaped blooms in various colors."
+  },
+  {
+    "scientific_name": "Cyrtostachys renda",
+    "common_name": "Red Sealing Wax Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Clumping palm with striking bright red leaf sheaths and trunks.+2"
+  },
+  {
+    "scientific_name": "Diospyros pilosanthera",
+    "common_name": "Bolong-eta",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A native tree related to ebony, with high-quality wood."
+  },
+  {
+    "scientific_name": "Philodendron 'Xanadu'",
+    "common_name": "Xanadu Philodendron",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Compact philodendron with deeply lobed, leathery green leaves."
+  },
+  {
+    "scientific_name": "Richardia scabra",
+    "common_name": "Mexican Clover",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate, hairy herb with clusters of small white star-shaped flowers."
+  },
+  {
+    "scientific_name": "Spathiphyllum 'Sensation'",
+    "common_name": "Sensation Peace Lily",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large, broad-leafed plant with deep ribs and large white spathes.+1"
+  },
+  {
+    "scientific_name": "Fimbristylis littoralis",
+    "common_name": "Lesser Fimbristylis",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, tufted sedge with very narrow leaves."
+  },
+  {
+    "scientific_name": "Dracaena fragrans",
+    "common_name": "Corn Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Thick woody stem with a crown of long, corn-like leaves."
+  },
+  {
+    "scientific_name": "Ficus lyrata",
+    "common_name": "Fiddle-leaf Fig",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large, stiff, violin-shaped leaves with prominent veins."
+  },
+  {
+    "scientific_name": "Artocarpus odoratissimus",
+    "common_name": "Marang",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree producing Marang, a fruit with soft green spines and white pulp."
+  },
+  {
+    "scientific_name": "Echeveria lilacina",
+    "common_name": "Ghost Echeveria",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Rosette-forming succulent with pale, silver-grey to lilac leaves."
+  },
+  {
+    "scientific_name": "Micromelum compressum",
+    "common_name": "Lime Berry",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small tree with fragrant white flowers and small berries."
+  },
+  {
+    "scientific_name": "Costus speciosus",
+    "common_name": "Spiral Ginger",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Spiral Ginger, featuring stems that grow in a spiral pattern."
+  },
+  {
+    "scientific_name": "Annona reticulata",
+    "common_name": "Anonas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with heart-shaped, brownish-red fruit and custard-like pulp."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00f1a Eva'",
+    "common_name": "Do\u00f1a Eva",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Hybrid with fluffy, multiple layers of pink bracts."
+  },
+  {
+    "scientific_name": "Pachyrhizus erosus",
+    "common_name": "Singkamas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with large, crunchy, turnip-like underground tubers."
+  },
+  {
+    "scientific_name": "Solanum melongena 'Round'",
+    "common_name": "Round Eggplant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A variety of eggplant that produces spherical, purple or green fruits."
+  },
+  {
+    "scientific_name": "Brassica rapa 'Peking'",
+    "common_name": "Peking Cabbage",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A leafy vegetable forming a compact, elongated head of pale green leaves."
+  },
+  {
+    "scientific_name": "Spathiphyllum wallisii",
+    "common_name": "Peace Lily",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Glossy green leaves with white, hood-like flower spathes."
+  },
+  {
+    "scientific_name": "Yucca filamentosa",
+    "common_name": "Adam's Needle",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Evergreen shrub with stiff, sword-shaped leaves featuring curly white threads."
+  },
+  {
+    "scientific_name": "Solanum tuberosum",
+    "common_name": "Potato",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herbaceous plant with underground starchy tubers."
+  },
+  {
+    "scientific_name": "Musa paradisiaca 'Saba'",
+    "common_name": "Saba Banana",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A starchier banana variety with thick-skinned, angular fruits."
+  },
+  {
+    "scientific_name": "Pterocarpus indicus",
+    "common_name": "Narra",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with a wide crown and yellow flowers."
+  },
+  {
+    "scientific_name": "Curcuma longa",
+    "common_name": "Turmeric",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with large leaves and a bright orange underground rhizome."
+  },
+  {
+    "scientific_name": "Mandevilla sanderi",
+    "common_name": "Dipladenia",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A woody climber with glossy leaves and trumpet-shaped pink or red flowers."
+  },
+  {
+    "scientific_name": "Ipomoea batatas",
+    "common_name": "Kamote",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Trailing vine with heart-shaped leaves and edible tubers."
+  },
+  {
+    "scientific_name": "Coleus scutellarioides",
+    "common_name": "Mayana",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Soft-stemmed herb with vibrant, multicolored serrated leaves."
+  },
+  {
+    "scientific_name": "Chlorophytum comosum 'Reverse'",
+    "common_name": "Reverse Spider Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Grass-like plant with arching green leaves featuring white margins.+1"
+  },
+  {
+    "scientific_name": "Anthurium crystallinum",
+    "common_name": "Crystal Anthurium",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large-leafed plant with velvety green leaves and prominent white veins."
+  },
+  {
+    "scientific_name": "Gymnocalycium spp.",
+    "common_name": "Chin Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small, globular cactus with distinct \"chin-like\" bumps under the spines."
+  },
+  {
+    "scientific_name": "Phoenix roebelenii",
+    "common_name": "Dwarf Date Palm",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A small, slow-growing palm with fine-textured, arching fronds."
+  },
+  {
+    "scientific_name": "Dypsis decaryi",
+    "common_name": "Triangle Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as the Triangle Palm due to the unique three-sided arrangement of its fronds."
+  },
+  {
+    "scientific_name": "Hibiscus rosa-sinensis",
+    "common_name": "Gumamela",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with large, showy flowers and prominent stamens."
+  },
+  {
+    "scientific_name": "Setaria viridis",
+    "common_name": "Foxtail Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tufted grass with flower heads that look like fuzzy green fox tails."
+  },
+  {
+    "scientific_name": "Phalaenopsis amabilis",
+    "common_name": "Moth Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic orchid with thick, fleshy leaves and white, moth-like flowers."
+  },
+  {
+    "scientific_name": "Cassia fistula",
+    "common_name": "Golden Shower",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tree that produces long, hanging clusters of bright yellow flowers."
+  },
+  {
+    "scientific_name": "Spondias pinnata",
+    "common_name": "Libas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with sour leaves and fruits used in traditional soups."
+  },
+  {
+    "scientific_name": "Citrullus lanatus",
+    "common_name": "Watermelon",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A vining plant producing large, water-rich fruits with red or yellow flesh."
+  },
+  {
+    "scientific_name": "Cucurbita maxima",
+    "common_name": "Kalabasa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Trailing vine with large, lobed leaves and large, orange-fleshed fruit."
+  },
+  {
+    "scientific_name": "Gasteria spp.",
+    "common_name": "Ox Tongue",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent with thick, tongue-shaped leaves often marked with white spots."
+  },
+  {
+    "scientific_name": "Terminalia catappa",
+    "common_name": "Talisay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with horizontal branches and large leaves that turn red before falling."
+  },
+  {
+    "scientific_name": "Tillandsia cyanea",
+    "common_name": "Pink Quill",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Bromeliad with thin leaves and a large, flat, pink paddle-shaped flower bract."
+  },
+  {
+    "scientific_name": "Caryota urens",
+    "common_name": "Fishtail Palm",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Palm with unique leaflets that look like torn fishtails."
+  },
+  {
+    "scientific_name": "Dactyloctenium aegyptium",
+    "common_name": "Crowfoot Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Spreading grass with flower spikes arranged like a bird's foot."
+  },
+  {
+    "scientific_name": "Cucumis sativus",
+    "common_name": "Pipino",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate or climbing vine with large leaves and cylindrical green fruit."
+  },
+  {
+    "scientific_name": "Rhynchostylis retusa",
+    "common_name": "Foxtail Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Foxtail Orchid; features long, cylindrical clusters of small flowers."
+  },
+  {
+    "scientific_name": "Carica papaya",
+    "common_name": "Papaya",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall, soft-wooded tree with a crown of palmate leaves."
+  },
+  {
+    "scientific_name": "Eucharis amazonica",
+    "common_name": "Amazon Lily",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Bulbous plant with broad leaves and white lily flowers."
+  },
+  {
+    "scientific_name": "Samanea saman",
+    "common_name": "Acacia / Rain Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Massive tree with a broad, umbrella-shaped crown."
+  },
+  {
+    "scientific_name": "Streblus asper",
+    "common_name": "Kalios",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with rough, sandpaper-like leaves."
+  },
+  {
+    "scientific_name": "Ixora coccinea",
+    "common_name": "Santan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Dense shrub with clusters of small, 4-petaled red flowers."
+  },
+  {
+    "scientific_name": "Kalanchoe daigremontiana",
+    "common_name": "Mother of Thousands",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Succulent with narrow leaves that produce hundreds of plantlets along the edges."
+  },
+  {
+    "scientific_name": "Syzygium jambos",
+    "common_name": "Tampoy",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree producing greenish-yellow fruits with a rose-like aroma."
+  },
+  {
+    "scientific_name": "Artocarpus camansi",
+    "common_name": "Kamansi",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with deeply lobed leaves and spiny, round fruit."
+  },
+  {
+    "scientific_name": "Intsia bijuga",
+    "common_name": "Ipil",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A durable timber tree often used for flooring and furniture."
+  },
+  {
+    "scientific_name": "Corypha utan",
+    "common_name": "Buri Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A massive palm that flowers only once before dying."
+  },
+  {
+    "scientific_name": "Alocasia 'Polly'",
+    "common_name": "Polly Alocasia",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Foliage plant with dark green, shield-shaped leaves and thick white veins.+1"
+  },
+  {
+    "scientific_name": "Cyperus rotundus",
+    "common_name": "Mutha",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Sedge with triangular stems and small, tuberous underground \"nuts\"."
+  },
+  {
+    "scientific_name": "Brassica oleracea 'Kale'",
+    "common_name": "Kale",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A leafy vegetable with tough, crinkled green or purple leaves."
+  },
+  {
+    "scientific_name": "Hibiscus 'Luna Red'",
+    "common_name": "Luna Red",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A Hibiscus cultivar known for its large, deep red blooms."
+  },
+  {
+    "scientific_name": "Cinnamomum verum",
+    "common_name": "Cinnamon Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree whose inner bark is dried and used as a spice."
+  },
+  {
+    "scientific_name": "Olea europaea",
+    "common_name": "Olive Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small evergreen tree with silver-green leaves (duplicate entry)."
+  },
+  {
+    "scientific_name": "Cattleya spp.",
+    "common_name": "Cattleya Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known for very large, showy, and often fragrant flowers in various colors."
+  },
+  {
+    "scientific_name": "Rhizophora mucronata",
+    "common_name": "Bakawan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Mangrove tree with prominent \"stilt\" roots."
+  },
+  {
+    "scientific_name": "Zingiber officinale",
+    "common_name": "Luya",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with narrow leaves and a pungent, underground rhizome."
+  },
+  {
+    "scientific_name": "Sansevieria masoniana",
+    "common_name": "Whale Fin",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Snake plant with exceptionally wide, paddle-like leaves resembling a fin."
+  },
+  {
+    "scientific_name": "Pistia stratiotes",
+    "common_name": "Quiapo",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Floating aquatic plant with light green, velvet-like leaves in a rosette."
+  },
+  {
+    "scientific_name": "Lagerstroemia speciosa",
+    "common_name": "Banaba",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with lavender flowers and large, oval leaves."
+  },
+  {
+    "scientific_name": "Crassula ovata",
+    "common_name": "Jade Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Succulent with thick, woody stems and fleshy, oval green leaves."
+  },
+  {
+    "scientific_name": "Vriesea spp.",
+    "common_name": "Vriesea",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bromeliad known for its flattened, colorful, sword-like flower spikes."
+  },
+  {
+    "scientific_name": "Capsicum annuum Bell",
+    "common_name": "Bell Pepper",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A pepper variety producing large, mild, blocky fruits in various colors."
+  },
+  {
+    "scientific_name": "Solanum melongena",
+    "common_name": "Talong",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herbaceous plant with large leaves and purple or green elongated fruit."
+  },
+  {
+    "scientific_name": "Dieffenbachia seguine",
+    "common_name": "Dumb Cane",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Broad green leaves with heavy white mottling; thick stem."
+  },
+  {
+    "scientific_name": "Dendrobium aphyllum",
+    "common_name": "Hairy Dendrobium",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Similar to Sanggumay but with lighter flowers and slightly hairy stems."
+  },
+  {
+    "scientific_name": "Zamioculcas zamiifolia 'Variegata'",
+    "common_name": "Variegated ZZ Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Upright plant with glossy leaflets featuring creamy white variegation.+1"
+  },
+  {
+    "scientific_name": "Lagerstroemia indica",
+    "common_name": "Crepe Myrtle",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Deciduous shrub with smooth bark and crinkled, crepe-like flowers.+2"
+  },
+  {
+    "scientific_name": "Cocos nucifera 'Macapuno'",
+    "common_name": "Macapuno",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A coconut with jelly-like, thick meat filling the entire shell."
+  },
+  {
+    "scientific_name": "Eleusine indica",
+    "common_name": "Goosegrass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Extremely tough, tufted grass with flattened stems and strong roots."
+  },
+  {
+    "scientific_name": "Achyranthes aspera",
+    "common_name": "Chaff-Flower",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Erect herb with long spikes that \"catch\" on clothes."
+  },
+  {
+    "scientific_name": "Leea manillensis",
+    "common_name": "Mali-Mali",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A shrub with large, divided leaves and clusters of red/yellow flowers."
+  },
+  {
+    "scientific_name": "Lantana 'Tropicana'",
+    "common_name": "Tropicana Lantana",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub with rough leaves and multi-colored yellow, orange, and red flower heads.+1"
+  },
+  {
+    "scientific_name": "Psophocarpus tetragonolobus",
+    "common_name": "Sigarilyas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A climbing vine producing long, four-angled, winged pods."
+  },
+  {
+    "scientific_name": "Chrysanthemum spp.",
+    "common_name": "Chrysanthemum",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Flowering plants with diverse flower shapes and colors."
+  },
+  {
+    "scientific_name": "Epipremnum aureum",
+    "common_name": "Golden Pothos",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Climbing vine with heart-shaped, yellow-marbled green leaves."
+  },
+  {
+    "scientific_name": "Rhipsalis spp.",
+    "common_name": "Mistletoe Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic cactus with thin, pencil-like or hair-like trailing stems."
+  },
+  {
+    "scientific_name": "Dracaena reflexa",
+    "common_name": "Song of India",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Often called \"Song of India,\" featuring arching leaves with yellow borders."
+  },
+  {
+    "scientific_name": "Notocactus spp.",
+    "common_name": "Ball Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small, usually globular cactus with many fine spines and yellow flowers."
+  },
+  {
+    "scientific_name": "Heliconia psittacorum",
+    "common_name": "Parrot's Beak",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Parrot's Beak, featuring colorful, upright orange bracts."
+  },
+  {
+    "scientific_name": "Thunbergia grandiflora",
+    "common_name": "Sky Vine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Vigorous vine with large, heart-shaped leaves and trumpet-like blue flowers.+2"
+  },
+  {
+    "scientific_name": "Platycerium bifurcatum",
+    "common_name": "Staghorn Fern",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An epiphytic fern with fronds resembling elk or stag antlers."
+  },
+  {
+    "scientific_name": "Ophiopogon japonicus",
+    "common_name": "Mondo Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tufted, grass-like perennial with narrow, dark green leaves.+2"
+  },
+  {
+    "scientific_name": "Ficus benjamina",
+    "common_name": "Weeping Fig",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Drooping branches with small, pointed glossy leaves."
+  },
+  {
+    "scientific_name": "Petunia spp.",
+    "common_name": "Petunia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Popular bedding plants with trumpet-shaped flowers."
+  },
+  {
+    "scientific_name": "Allium sativum",
+    "common_name": "Bawang",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bulbous herb with flat leaves; bulb is divided into cloves."
+  },
+  {
+    "scientific_name": "Brassica oleracea 'Cauliflower'",
+    "common_name": "Cauliflower",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A vegetable characterized by its edible white, undeveloped flower head."
+  },
+  {
+    "scientific_name": "Cordyline fruticosa 'Red Sister'",
+    "common_name": "Red Sister",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A Ti plant cultivar with vibrant pinkish-red foliage."
+  },
+  {
+    "scientific_name": "Crinum asiaticum",
+    "common_name": "Bakong",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Known as Bakong or Poison Bulb, featuring long, strap-like leaves."
+  },
+  {
+    "scientific_name": "Nerium oleander",
+    "common_name": "Adelfa (Oleander)",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Large shrub with narrow leaves and clusters of pink/white flowers."
+  },
+  {
+    "scientific_name": "Hylocereus undatus",
+    "common_name": "Dragon Fruit",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A climbing cactus with fleshy, segmented stems and large white flowers."
+  },
+  {
+    "scientific_name": "Cleistocactus spp.",
+    "common_name": "Columnar Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Columnar cactus with slender stems covered in dense, fine spines."
+  },
+  {
+    "scientific_name": "Heliconia rostrata",
+    "common_name": "Lobster Claw",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Hanging Lobster Claw due to its drooping, red and yellow bracts."
+  },
+  {
+    "scientific_name": "Nephrolepis cordifolia",
+    "common_name": "Lemon Button Fern",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small fern with upright fronds and round, button-like leaflets."
+  },
+  {
+    "scientific_name": "Zinnia elegans",
+    "common_name": "Zinnia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Annual with stiff stems and round, multi-petaled flowers."
+  },
+  {
+    "scientific_name": "Alpinia vittata",
+    "common_name": "Variegated Ginger",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall, ginger-like plant with green and white striped leaves."
+  },
+  {
+    "scientific_name": "Hydrangea spp.",
+    "common_name": "Hydrangea",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrubs known for large, globe-shaped clusters of blue, pink, or white flowers."
+  },
+  {
+    "scientific_name": "Zamia furfuracea",
+    "common_name": "Cardboard Palm",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Often called Cardboard Palm, featuring stiff, fuzzy leaves."
+  },
+  {
+    "scientific_name": "Abelmoschus esculentus",
+    "common_name": "Okra",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Upright herb with large flowers and green, fuzzy, tapering pods."
+  },
+  {
+    "scientific_name": "Strelitzia reginae",
+    "common_name": "Bird of Paradise",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Herbaceous plant with flowers shaped like a bird's head."
+  },
+  {
+    "scientific_name": "Adonidia merrillii",
+    "common_name": "Manila Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Slender palm with arching fronds and clusters of bright red fruits."
+  },
+  {
+    "scientific_name": "Corchorus aestuans",
+    "common_name": "East Indian Mallow",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Spreading herb with small yellow flowers and serrated leaves."
+  },
+  {
+    "scientific_name": "Buchanania arborescens",
+    "common_name": "Balinghasai",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with leathery leaves and small edible nuts."
+  },
+  {
+    "scientific_name": "Bromelia spp.",
+    "common_name": "Bromeliad",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tropical plants known for colorful foliage and central rosettes."
+  },
+  {
+    "scientific_name": "Lycopersicon esculentum 'Cherry'",
+    "common_name": "Cherry Tomato",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A tomato variety producing small, bite-sized spherical fruits."
+  },
+  {
+    "scientific_name": "Cleome rutidosperma",
+    "common_name": "Kandilaan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with 3-foliate leaves and small blue/purple flowers."
+  },
+  {
+    "scientific_name": "Scoparia dulcis",
+    "common_name": "Broomweed",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, bushy herb with tiny white flowers."
+  },
+  {
+    "scientific_name": "Calathea lutea",
+    "common_name": "Cigar Calathea",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large herb with massive, cigar-like leaves."
+  },
+  {
+    "scientific_name": "Entada phaseoloides",
+    "common_name": "Gugo",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A massive vine whose bark is traditionally used as shampoo."
+  },
+  {
+    "scientific_name": "Piper betle",
+    "common_name": "Ikmo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with spicy, heart-shaped leaves."
+  },
+  {
+    "scientific_name": "Ananas comosus 'Queen'",
+    "common_name": "Queen Pineapple",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A pineapple variety known for its small, very sweet fruit with deep eyes."
+  },
+  {
+    "scientific_name": "Pteris cretica",
+    "common_name": "Cretan Brake Fern",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A common ornamental fern with divided, light green fronds."
+  },
+  {
+    "scientific_name": "Bauhinia variegata",
+    "common_name": "Orchid Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with two-lobed leaves and orchid-like pink/white flowers."
+  },
+  {
+    "scientific_name": "Saccharum spontaneum",
+    "common_name": "Talahib",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tall, coarse grass forming large clumps with silvery flower plumes."
+  },
+  {
+    "scientific_name": "Aerides odorata",
+    "common_name": "Fox Brush Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "The Fox Brush Orchid; features very fragrant, pale pink-to-white flowers."
+  },
+  {
+    "scientific_name": "Mammillaria spp.",
+    "common_name": "Pincushion Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small, globe-shaped or cylindrical cactus covered in many small \"nipples\" or tubercles."
+  },
+  {
+    "scientific_name": "Trianthema portulacastrum",
+    "common_name": "Horse Purslane",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Fleshy, prostrate succulent with small pinkish-white flowers."
+  },
+  {
+    "scientific_name": "Aeonium spp.",
+    "common_name": "Aeonium",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent with waxy leaves arranged in large, flat rosettes on woody stems."
+  },
+  {
+    "scientific_name": "Pittosporum tobira",
+    "common_name": "Japanese Pittosporum",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Evergreen shrub with leathery, oval leaves that have curled edges.+2"
+  },
+  {
+    "scientific_name": "Cycas revoluta",
+    "common_name": "Sago Palm",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Often called Sago Palm or Oliva, featuring stiff, dark green pinnate leaves."
+  },
+  {
+    "scientific_name": "Jasminum sambac",
+    "common_name": "Sampaguita",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small shrub with very fragrant, small white flowers."
+  },
+  {
+    "scientific_name": "Dracaena marginata 'Tricolor'",
+    "common_name": "Tricolor Dragon Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Slender-stemmed plant with narrow leaves edged in cream and red.+1"
+  },
+  {
+    "scientific_name": "Swietenia macrophylla",
+    "common_name": "Mahogany",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large forest tree with leathery leaves and winged seeds."
+  },
+  {
+    "scientific_name": "Calathea crocata",
+    "common_name": "Calathea Saffron",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Foliage plant with dark green leaves and bright orange, saffron-colored flowers."
+  },
+  {
+    "scientific_name": "Cymbopogon citratus",
+    "common_name": "Tanglad",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall, tufted grass with long, narrow, lemon-scented leaves."
+  },
+  {
+    "scientific_name": "Gomphrena celosioides",
+    "common_name": "Globe Amaranth",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate herb with white, cylindrical flower heads."
+  },
+  {
+    "scientific_name": "Pachira aquatica",
+    "common_name": "Money Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tropical tree with a braided trunk and large, palmate leaves."
+  },
+  {
+    "scientific_name": "Lantana camara",
+    "common_name": "Kantutay / Lantana",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub with clusters of small, multi-colored round flowers."
+  },
+  {
+    "scientific_name": "Portulaca oleracea",
+    "common_name": "Ulasiman",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate succulent herb with fleshy leaves and small yellow flowers."
+  },
+  {
+    "scientific_name": "Caesalpinia pulcherrima",
+    "common_name": "Peacock Flower",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub or small tree with fern-like leaves and vibrant orange-red flowers with long stamens."
+  },
+  {
+    "scientific_name": "Ficus religiosa",
+    "common_name": "Sacred Fig",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large tree with distinctive \"heart\" leaves with a tail."
+  },
+  {
+    "scientific_name": "Euphorbia trigona",
+    "common_name": "African Milk Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Known as the African Milk Tree, it is an upright succulent with thorns."
+  },
+  {
+    "scientific_name": "Hibiscus 'Pueblo'",
+    "common_name": "Pueblo Gumamela",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A cultivar of the common Gumamela with specific flower colors."
+  },
+  {
+    "scientific_name": "Philodendron hederaceum",
+    "common_name": "Heartleaf Philodendron",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A common trailing plant with smooth, heart-shaped green leaves."
+  },
+  {
+    "scientific_name": "Pelargonium spp.",
+    "common_name": "Scented Geranium",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Plants with fragrant, often fuzzy leaves and bright flower clusters."
+  },
+  {
+    "scientific_name": "Brassica oleracea 'Broccoli'",
+    "common_name": "Broccoli",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A vegetable with a large, dark green, branched flower head."
+  },
+  {
+    "scientific_name": "Eichhornia crassipes",
+    "common_name": "Water Hyacinth",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Floating aquatic plant with thick, bulbous leaf stalks and purple flowers."
+  },
+  {
+    "scientific_name": "Aechmea spp.",
+    "common_name": "Aechmea",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bromeliad with stiff, spine-edged leaves forming a central water-holding cup."
+  },
+  {
+    "scientific_name": "Moringa oleifera",
+    "common_name": "Malunggay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Slender tree with small, tripinnate circular leaflets."
+  },
+  {
+    "scientific_name": "Cosmos bipinnatus",
+    "common_name": "Cosmos",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herbaceous plant with feathery leaves and daisy-like flowers."
+  },
+  {
+    "scientific_name": "Cuphea hyssopifolia",
+    "common_name": "False Heather",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing, dense shrub with tiny leaves and small purple or white flowers.+2"
+  },
+  {
+    "scientific_name": "Roystonea regia",
+    "common_name": "Royal Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall, majestic palm with a smooth, grey, cement-like trunk."
+  },
+  {
+    "scientific_name": "Ixora 'Maui'",
+    "common_name": "Maui Ixora",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Compact shrub with clusters of orange-red flowers.+1"
+  },
+  {
+    "scientific_name": "Syzygium curranii",
+    "common_name": "Lipote",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with dark green leaves and clusters of purple berries."
+  },
+  {
+    "scientific_name": "Eclipta prostrata",
+    "common_name": "False Daisy",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate or erect herb with small daisy-like white flowers."
+  },
+  {
+    "scientific_name": "Diospyros philippinensis",
+    "common_name": "Batulinao",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A native tree related to ebony, with dark, durable wood."
+  },
+  {
+    "scientific_name": "Clerodendrum quadriloculare",
+    "common_name": "Bagawak Morado",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large shrub; green leaves with purple underside; white flowers."
+  },
+  {
+    "scientific_name": "Dracaena trifasciata",
+    "common_name": "Snake Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Upright, sword-like stiff leaves with yellow edges."
+  },
+  {
+    "scientific_name": "Elaeagnus triflora",
+    "common_name": "Millaa Millaa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Scrambling shrub with silvery scales on leaves."
+  },
+  {
+    "scientific_name": "Vanda luzonica",
+    "common_name": "Luzon Vanda",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An epiphytic orchid native to Luzon with white and purple marked flowers."
+  },
+  {
+    "scientific_name": "Manihot esculenta",
+    "common_name": "Cassava",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Woody shrub with palmate leaves and large, starchy tuberous roots."
+  },
+  {
+    "scientific_name": "Rebutia spp.",
+    "common_name": "Crown Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small, clumping globular cactus known for producing large numbers of flowers."
+  },
+  {
+    "scientific_name": "Dendrobium 'Sonia'",
+    "common_name": "Sonia Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A common commercial orchid hybrid with purple/white blooms."
+  },
+  {
+    "scientific_name": "Liriope muscari",
+    "common_name": "Lilyturf",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A grass-like plant with dark green leaves and purple flower spikes."
+  },
+  {
+    "scientific_name": "Aglaonema 'Wishes'",
+    "common_name": "Wishes Aglaonema",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "An Aglaonema cultivar with pink-tinged or red-edged leaves."
+  },
+  {
+    "scientific_name": "Capsicum frutescens",
+    "common_name": "Siling Labuyo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, upright shrub with small, extremely pungent red or green fruits."
+  },
+  {
+    "scientific_name": "Cucumis melo",
+    "common_name": "Melon",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A trailing vine producing sweet, aromatic fruits with netted rinds."
+  },
+  {
+    "scientific_name": "Peltophorum pterocarpum",
+    "common_name": "Siar",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with a wide-spreading canopy and yellow flowers."
+  },
+  {
+    "scientific_name": "Tillandsia spp.",
+    "common_name": "Air Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Air Plants, these grow without soil as epiphytes."
+  },
+  {
+    "scientific_name": "Mussaenda philippica",
+    "common_name": "Do\u00f1a Aurora",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with large white bracts (leaf-like petals)."
+  },
+  {
+    "scientific_name": "Vanda 'Ascocenda'",
+    "common_name": "Ascocenda Hybrid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A cross-genus orchid hybrid known for vibrant, clustered flowers."
+  },
+  {
+    "scientific_name": "Jacquemontia pentanthos",
+    "common_name": "Blue Cluster Vine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Twining vine with heart-shaped leaves and small, blue funnel-shaped flowers.+2"
+  },
+  {
+    "scientific_name": "Allium cepa",
+    "common_name": "Sibuyas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bulbous herb with hollow, tubular leaves."
+  },
+  {
+    "scientific_name": "Cordyline fruticosa",
+    "common_name": "Ti Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall stalks with lance-shaped, deep red or purple leaves."
+  },
+  {
+    "scientific_name": "Luffa acutangula",
+    "common_name": "Patola",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with yellow flowers and long, ridged green fruit."
+  },
+  {
+    "scientific_name": "Echinocactus grusonii",
+    "common_name": "Golden Barrel",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Globe-shaped cactus covered in sharp, golden-yellow spines."
+  },
+  {
+    "scientific_name": "Monstera adansonii",
+    "common_name": "Swiss Cheese Vine",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A vining plant characterized by numerous natural holes in its oval leaves."
+  },
+  {
+    "scientific_name": "Ficus benghalensis",
+    "common_name": "Indian Banyan",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Massive tree with aerial roots that form additional trunks.+2"
+  },
+  {
+    "scientific_name": "Musa textilis",
+    "common_name": "Abaca",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A plant resembling a banana tree but grown for its strong stalk fibers."
+  },
+  {
+    "scientific_name": "Dendrobium 'Jaquelyn Thomas'",
+    "common_name": "Jaquelyn Thomas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A popular orchid hybrid often used in the cut flower industry."
+  },
+  {
+    "scientific_name": "Cassia javanica",
+    "common_name": "Pink Shower",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Deciduous tree with pinnate leaves and massed pink and white flowers.+2"
+  },
+  {
+    "scientific_name": "Hatiora spp.",
+    "common_name": "Holiday Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic cactus with jointed stems that look like small bottles or segments."
+  },
+  {
+    "scientific_name": "Bixa orellana",
+    "common_name": "Atsuete",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrubby tree with heart-shaped leaves and prickly pods containing red seeds."
+  },
+  {
+    "scientific_name": "Bambusa vulgaris",
+    "common_name": "Kawayan Kiling",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Smooth-stemmed bamboo, often bright green or yellow with green stripes."
+  },
+  {
+    "scientific_name": "Koelreuteria paniculata",
+    "common_name": "Golden Rain Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tree with yellow flower clusters and \"lantern\" pods."
+  },
+  {
+    "scientific_name": "Chrysophyllum cainito",
+    "common_name": "Star Apple",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with leaves that are green above and golden-brown beneath."
+  },
+  {
+    "scientific_name": "Ficus septica",
+    "common_name": "Hauili",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small tree or shrub with large, rough, light-green leaves."
+  },
+  {
+    "scientific_name": "Alocasia 'Amazonica'",
+    "common_name": "Amazonica Alocasia",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Plant with wavy-edged, dark green leaves and prominent white ribs.+1"
+  },
+  {
+    "scientific_name": "Alpinia purpurata",
+    "common_name": "Red Ginger",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Ginger with large, bright red flower spikes."
+  },
+  {
+    "scientific_name": "Rosa spp.",
+    "common_name": "Rose",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Woody perennial flowering shrubs, often with thorny stems."
+  },
+  {
+    "scientific_name": "Annona muricata",
+    "common_name": "Guyabano",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small tree producing large, spiky-skinned green fruits with white pulp."
+  },
+  {
+    "scientific_name": "Lonicera japonica",
+    "common_name": "Honeysuckle",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A vigorous vine with highly fragrant white and yellow tubular flowers."
+  },
+  {
+    "scientific_name": "Melia azedarach",
+    "common_name": "Chinaberry",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Deciduous tree with lacy leaves and lilac flowers."
+  },
+  {
+    "scientific_name": "Lagenaria siceraria",
+    "common_name": "Upo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with white flowers and large, bottle-shaped green fruit."
+  },
+  {
+    "scientific_name": "Ananas comosus 'Smooth Cayenne'",
+    "common_name": "Smooth Cayenne",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A larger pineapple variety with smooth leaves and juicy, acidic fruit."
+  },
+  {
+    "scientific_name": "Oroxylum indicum",
+    "common_name": "Midnight Horror Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with large, compound leaves and huge, flat, sword-like seed pods.+1"
+  },
+  {
+    "scientific_name": "Astrophytum spp.",
+    "common_name": "Star Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, star-shaped cactus often lacking spines and covered in white flecks."
+  },
+  {
+    "scientific_name": "Diospyros blancoi",
+    "common_name": "Kamagong",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A large tree with dark, velvety-skinned red or brown fruit."
+  },
+  {
+    "scientific_name": "Pittosporum pentandrum",
+    "common_name": "Mamalis",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with fragrant white flowers and oily seeds."
+  },
+  {
+    "scientific_name": "Ajuga reptans",
+    "common_name": "Bugleweed",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A low-growing groundcover with dark foliage and blue flower spikes."
+  },
+  {
+    "scientific_name": "Dipterocarpus alatus",
+    "common_name": "Apitong",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tall timber tree with winged seeds."
+  },
+  {
+    "scientific_name": "Cocos nucifera 'Aromatica'",
+    "common_name": "Aromatic Coconut",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A coconut variety with fragrant water and meat."
+  },
+  {
+    "scientific_name": "Capsicum annuum",
+    "common_name": "Sili",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small shrub with simple leaves and small white flowers; fruit varies in heat."
+  },
+  {
+    "scientific_name": "Tradescantia zebrina",
+    "common_name": "Silver Inch Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Trailing herb with purple and silver striped leaves."
+  },
+  {
+    "scientific_name": "Codiaeum variegatum",
+    "common_name": "San Francisco (Croton)",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub with leathery, brightly colored leaves (yellow, red, green)."
+  },
+  {
+    "scientific_name": "Plumbago auriculata",
+    "common_name": "Cape Leadwort",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Scrambling shrub with light green leaves and clusters of sky-blue flowers.+1"
+  },
+  {
+    "scientific_name": "Aglaonema 'Harlequin'",
+    "common_name": "Harlequin Aglaonema",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Ornamental plant with mottled green, cream, and pink variegation."
+  },
+  {
+    "scientific_name": "Allamanda violacea",
+    "common_name": "Purple Allamanda",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Climbing shrub with large, bell-shaped purple flowers."
+  },
+  {
+    "scientific_name": "Digitaria ciliaris",
+    "common_name": "Large Crabgrass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Spreading grass with slender, finger-like flower spikes."
+  },
+  {
+    "scientific_name": "Echeveria agavoides",
+    "common_name": "Echeveria",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent with thick, triangular leaves resembling an agave rosette."
+  },
+  {
+    "scientific_name": "Alysicarpus vaginalis",
+    "common_name": "Alyce Clover",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing, spreading herb with oval leaves."
+  },
+  {
+    "scientific_name": "Syzygium samarangense 'Green'",
+    "common_name": "Green Makopa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A fruit tree producing bell-shaped, crisp green waxy fruits."
+  },
+  {
+    "scientific_name": "Cynodon dactylon",
+    "common_name": "Bermuda Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fine-textured, creeping grass that forms a dense mat."
+  },
+  {
+    "scientific_name": "Mentha spicata",
+    "common_name": "Spearmint",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, creeping herb with highly fragrant, crinkled green leaves."
+  },
+  {
+    "scientific_name": "Vigna radiata",
+    "common_name": "Munggo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, upright legume with hairy stems and small green seeds in pods."
+  },
+  {
+    "scientific_name": "Bougainvillea 'Glabra'",
+    "common_name": "Glabra Bougainvillea",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A common climbing vine with papery bracts."
+  },
+  {
+    "scientific_name": "Mangifera indica 'Carabao'",
+    "common_name": "Carabao Mango",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A mango tree producing elongated, sweet, and fiberless yellow fruit."
+  },
+  {
+    "scientific_name": "Pongamia pinnata",
+    "common_name": "Bani",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tree with glossy leaves and pink/white pea-like flowers."
+  },
+  {
+    "scientific_name": "Artocarpus heterophyllus",
+    "common_name": "Langka",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree; fruit is huge, green, and bumpy, growing from the trunk."
+  },
+  {
+    "scientific_name": "Acalypha wilkesiana",
+    "common_name": "Copper Leaf",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub with copper-red, serrated, heart-shaped leaves."
+  },
+  {
+    "scientific_name": "Canna indica",
+    "common_name": "Canna Lily",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall herb with broad leaves and bright red/yellow flowers."
+  },
+  {
+    "scientific_name": "Bougainvillea 'San Diego Red'",
+    "common_name": "San Diego Red",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A vibrant red-flowered cultivar of the common Bougainvillea."
+  },
+  {
+    "scientific_name": "Dracontomelon edule",
+    "common_name": "Lamio",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A large tree with edible, sour fruits often used in cooking."
+  },
+  {
+    "scientific_name": "Jacaranda mimosifolia",
+    "common_name": "Jacaranda",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with feathery foliage and stunning blue-purple trumpet flowers."
+  },
+  {
+    "scientific_name": "Coleus amboinicus",
+    "common_name": "Cuban Oregano",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent herb with thick, fuzzy, highly aromatic leaves."
+  },
+  {
+    "scientific_name": "Vernonia cinerea",
+    "common_name": "Little Iron Weed",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Slim herb with small, fuzzy purple flower heads."
+  },
+  {
+    "scientific_name": "Portulacaria afra",
+    "common_name": "Elephant Bush",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent shrub with reddish stems and small, round, fleshy green leaves."
+  },
+  {
+    "scientific_name": "Alocasia amazonica",
+    "common_name": "Polly Alocasia",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A hybrid known as \"Polly,\" with dark green leaves and thick white veins."
+  },
+  {
+    "scientific_name": "Syzygium samarangense 'Red'",
+    "common_name": "Red Makopa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A fruit tree producing bell-shaped, glossy red waxy fruits."
+  },
+  {
+    "scientific_name": "Cucurbita pepo",
+    "common_name": "Zucchini",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A summer squash variety producing long, green or yellow fruits."
+  },
+  {
+    "scientific_name": "Perilla frutescens",
+    "common_name": "Shiso",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An herb with broad, often purple-tinted leaves used in Asian cuisine."
+  },
+  {
+    "scientific_name": "Rhapis excelsa",
+    "common_name": "Lady Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Multi-stemmed palm with fan-shaped, deeply divided dark green leaves.+2"
+  },
+  {
+    "scientific_name": "Chenopodium album",
+    "common_name": "Goosefoot",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Erect herb with a \"mealy\" or white-dusty coating on leaves."
+  },
+  {
+    "scientific_name": "Beaucarnea recurvata",
+    "common_name": "Ponytail Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Plant with a bulbous trunk base and long, hair-like arching leaves."
+  },
+  {
+    "scientific_name": "Rosmarinus officinalis",
+    "common_name": "Rosemary",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A woody, perennial herb with fragrant, needle-like leaves."
+  },
+  {
+    "scientific_name": "Haworthia spp.",
+    "common_name": "Haworthia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, rosette-forming succulent often featuring white \"pearl\" bumps or translucent windows."
+  },
+  {
+    "scientific_name": "Citrus sinensis 'Valencia'",
+    "common_name": "Valencia Orange",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A citrus tree known for producing juicy, thin-skinned sweet oranges."
+  },
+  {
+    "scientific_name": "Brugmansia suaveolens",
+    "common_name": "Angel's Trumpet",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Large shrub with huge, pendulous trumpet-shaped fragrant flowers.+1"
+  },
+  {
+    "scientific_name": "Vitex parviflora",
+    "common_name": "Molave",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large hardwood tree with trifoliate leaves and small blue flowers."
+  },
+  {
+    "scientific_name": "Araucaria heterophylla",
+    "common_name": "Norfolk Pine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A symmetrical conifer often used as a living Christmas tree."
+  },
+  {
+    "scientific_name": "Tillandsia usneoides",
+    "common_name": "Spanish Moss",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Rootless epiphyte consisting of thin, silver-grey scaly stems.+1"
+  },
+  {
+    "scientific_name": "Alocasia 'Black Velvet'",
+    "common_name": "Black Velvet",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Compact plant with dark, near-black velvety leaves and silver veins.+1"
+  },
+  {
+    "scientific_name": "Zamioculcas zamiifolia 'Raven'",
+    "common_name": "Raven ZZ Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A ZZ plant cultivar known for its glossy, near-black foliage."
+  },
+  {
+    "scientific_name": "Clerodendrum klemmei",
+    "common_name": "Luag",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Native shrub with white flower clusters."
+  },
+  {
+    "scientific_name": "Garcinia mangostana",
+    "common_name": "Mangosteen",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "(Duplicate) Tree with purple, thick-skinned fruit and white segments."
+  },
+  {
+    "scientific_name": "Euphorbia heterophylla",
+    "common_name": "Mexican Fireplant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Herb with variable leaves, often with red blotches near the top."
+  },
+  {
+    "scientific_name": "Epidendrum spp.",
+    "common_name": "Crucifix Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "The Crucifix Orchid; features clusters of small, star-shaped flowers on tall stems."
+  },
+  {
+    "scientific_name": "Boerhavia diffusa",
+    "common_name": "Tarumpalit",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Prostrate, creeping herb with small pink flowers."
+  },
+  {
+    "scientific_name": "Cissus discolor",
+    "common_name": "Rex Begonia Vine",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Vining plant with elongated, heart-shaped leaves featuring silver patterns.+1"
+  },
+  {
+    "scientific_name": "Cereus repandus",
+    "common_name": "Peruvian Apple",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large, upright columnar cactus with blue-green ribbed stems."
+  },
+  {
+    "scientific_name": "Cajanus cajan",
+    "common_name": "Kadyos",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A perennial legume shrub producing pods with small, edible peas."
+  },
+  {
+    "scientific_name": "Oxalis corniculata",
+    "common_name": "Woodsorrel",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Creeping herb with clover-like leaves and yellow flowers."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00ef\u00bf\u00bda Aurora'",
+    "common_name": "",
+    "local_name": "",
+    "danger_level": "caution",
+    "description": ""
+  },
+  {
+    "scientific_name": "Washingtonia robusta",
+    "common_name": "Mexican Fan Palm",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A tall, fast-growing palm with large fan-shaped leaves."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00f1a Carmen'",
+    "common_name": "Do\u00f1a Carmen",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with hairy leaves and large, showy pink floral bracts.+2"
+  },
+  {
+    "scientific_name": "Chromolaena odorata",
+    "common_name": "Hagonoy",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Scrambling shrub with triangular leaves that have a strong smell when crushed."
+  },
+  {
+    "scientific_name": "Persea americana",
+    "common_name": "Avocado",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Medium tree with large, leathery leaves and green fruit."
+  },
+  {
+    "scientific_name": "Callistemon citrinus",
+    "common_name": "Bottle Brush",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with narrow leaves and red flower spikes resembling a bottle brush."
+  },
+  {
+    "scientific_name": "Diospyros maritima",
+    "common_name": "Malatinta",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A small coastal tree related to the persimmon."
+  },
+  {
+    "scientific_name": "Lansium domesticum",
+    "common_name": "Lanzones",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree producing clusters of small, sweet, translucent-fleshed fruit."
+  },
+  {
+    "scientific_name": "Rhododendron spp.",
+    "common_name": "Azalea",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Flowering shrubs commonly known as Azaleas."
+  },
+  {
+    "scientific_name": "Tecoma stans",
+    "common_name": "Yellow Trumpet",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Erect shrub with trumpet-shaped yellow flowers and serrated leaflets.+2"
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00f1a Aurora'",
+    "common_name": "Do\u00f1a Aurora",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with velvety leaves and distinctive large white floral bracts.+2"
+  },
+  {
+    "scientific_name": "Triticum aestivum",
+    "common_name": "Wheat",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A grass grown for its grain-bearing ears."
+  },
+  {
+    "scientific_name": "Xanthostemon verdugonianus",
+    "common_name": "Mangkono",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "One of the hardest woods in the world; endemic to the Philippines."
+  },
+  {
+    "scientific_name": "Nauclea orientalis",
+    "common_name": "Bangkal",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with large leaves and unusual, spherical flower heads."
+  },
+  {
+    "scientific_name": "Neoregelia spp.",
+    "common_name": "Neoregelia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bromeliad where the center leaves turn bright red or pink during flowering."
+  },
+  {
+    "scientific_name": "Syzygium samarangense",
+    "common_name": "Makopa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with bell-shaped, waxy fruit ranging from white to deep red."
+  },
+  {
+    "scientific_name": "Kaempferia galanga",
+    "common_name": "Kusol",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Kusol or Aromatic Ginger, a low-growing herb with round leaves."
+  },
+  {
+    "scientific_name": "Philodendron 'Red Congo'",
+    "common_name": "Red Congo",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large plant with thick, glossy leaves that emerge burgundy-red.+1"
+  },
+  {
+    "scientific_name": "Begonia spp.",
+    "common_name": "Begonia",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Plants known for asymmetrical leaves and colorful waxy flowers."
+  },
+  {
+    "scientific_name": "Veitchia joannis",
+    "common_name": "Joannis Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tall, solitary palm with a slender trunk and arching, feathery fronds.+2"
+  },
+  {
+    "scientific_name": "Flacourtia indica",
+    "common_name": "Governor's Plum",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small tree/shrub with thorns and round purple fruit."
+  },
+  {
+    "scientific_name": "Colocasia gigantea",
+    "common_name": "Elephant Ear Taro",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A large-leafed plant similar to taro but with massive foliage."
+  },
+  {
+    "scientific_name": "Bougainvillea spectabilis",
+    "common_name": "Bougainvillea",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Thorny woody vine with bright, paper-like colorful bracts."
+  },
+  {
+    "scientific_name": "Hoya linearis",
+    "common_name": "Porcelain Flower",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Trailing vine with thin, hairy, pencil-like soft green leaves.+1"
+  },
+  {
+    "scientific_name": "Palaquium philippense",
+    "common_name": "Malak-malak",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A large tree that is a source of gutta-percha (natural latex)."
+  },
+  {
+    "scientific_name": "Albizia saman",
+    "common_name": "Silk Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Massive tree with a broad, umbrella-shaped canopy."
+  },
+  {
+    "scientific_name": "Geranium spp.",
+    "common_name": "Geranium",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Flowering plants with colorful blooms, often grown in pots."
+  },
+  {
+    "scientific_name": "Sulcorebutia spp.",
+    "common_name": "Sulco Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small cactus with elongated tubercles and distinctively shaped spines."
+  },
+  {
+    "scientific_name": "Dioscorea rotundata",
+    "common_name": "White Yam",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A vine producing large, starch-filled tubers with white flesh."
+  },
+  {
+    "scientific_name": "Pinus caribaea",
+    "common_name": "Caribbean Pine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tropical pine tree with long needles."
+  },
+  {
+    "scientific_name": "Avicennia officinalis",
+    "common_name": "Api-api",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Mangrove tree with specialized roots (pneumatophores)."
+  },
+  {
+    "scientific_name": "Ricinus communis",
+    "common_name": "Tangan-tangan",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Large shrub with palmate leaves and spiny seed pods."
+  },
+  {
+    "scientific_name": "Ficus elastica 'Tineke'",
+    "common_name": "Tineke Rubber Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A Rubber Tree with cream and light green variegated foliage."
+  },
+  {
+    "scientific_name": "Basella alba",
+    "common_name": "Alugbati",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent vine with heart-shaped green or purple leaves."
+  },
+  {
+    "scientific_name": "Musa paradisiaca 'Latundan'",
+    "common_name": "Latundan Banana",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A common dessert banana with thin skin and white, slightly acidic pulp."
+  },
+  {
+    "scientific_name": "Aglaonema commutatum",
+    "common_name": "Chinese Evergreen",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Low-growing herb with silver-patterned green leaves."
+  },
+  {
+    "scientific_name": "Amaranthus viridis",
+    "common_name": "Slender Amaranth",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Erect, spineless herb with slender, green flower spikes."
+  },
+  {
+    "scientific_name": "Pisonia grandis",
+    "common_name": "Lettuce Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with large, thin, light green-to-yellowish leaves.+2"
+  },
+  {
+    "scientific_name": "Axonopus compressus",
+    "common_name": "Carabao Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing, creeping grass with broad, flat leaf blades."
+  },
+  {
+    "scientific_name": "Raphanus sativus 'Daikon'",
+    "common_name": "Daikon Radish",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A radish variety producing very large, long, white root tubers."
+  },
+  {
+    "scientific_name": "Cananga odorata",
+    "common_name": "Ilang-Ilang",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with drooping, greenish-yellow, highly fragrant flowers."
+  },
+  {
+    "scientific_name": "Rhodomyrtus tomentosa",
+    "common_name": "Rose Myrtle",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with leaves that are grey-tomentose underneath and pink flowers.+2"
+  },
+  {
+    "scientific_name": "Paspalum conjugatum",
+    "common_name": "T-grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Creeping grass with long runners and T-shaped yellow-green flower spikes."
+  },
+  {
+    "scientific_name": "Stephanotis floribunda",
+    "common_name": "Madagascar Jasmine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Woody climber with leathery leaves and waxy, fragrant white flowers.+2"
+  },
+  {
+    "scientific_name": "Allamanda cathartica",
+    "common_name": "Yellow Bell Vine",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Vining shrub with whorled, glossy leaves and large yellow trumpet flowers.+2"
+  },
+  {
+    "scientific_name": "Syzygium nitidum",
+    "common_name": "Makaasim",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A native tree with small, edible but sour fruits."
+  },
+  {
+    "scientific_name": "Murraya paniculata",
+    "common_name": "Kamuning",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with glossy leaflets and highly fragrant white bell-shaped flowers.+2"
+  },
+  {
+    "scientific_name": "Podocarpus costalis",
+    "common_name": "Igem-dagat",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A native shrub/small tree with leathery, linear leaves."
+  },
+  {
+    "scientific_name": "Catharanthus roseus",
+    "common_name": "Periwinkle",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small shrub with simple pink or white 5-petaled flowers."
+  },
+  {
+    "scientific_name": "Aloe vera",
+    "common_name": "Aloe Vera",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Stemless succulent with thick, fleshy green leaves containing clear gel."
+  },
+  {
+    "scientific_name": "Asparagus setaceus",
+    "common_name": "Lace Fern",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A climbing plant with very fine, lace-like, feathery green foliage."
+  },
+  {
+    "scientific_name": "Viola spp.",
+    "common_name": "Pansy",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small plants with colorful, often bi-colored \"faced\" flowers."
+  },
+  {
+    "scientific_name": "Lactuca sativa",
+    "common_name": "Lettuce",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing herb with soft, green or purple leaves arranged in a rosette."
+  },
+  {
+    "scientific_name": "Kalanchoe tomentosa",
+    "common_name": "Panda Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Succulent featuring soft, fuzzy leaves with dark brown \"stitched\" edges."
+  },
+  {
+    "scientific_name": "Alocasia sanderiana",
+    "common_name": "Kris Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Native ornamental known for its distinct \"Kris-shaped\" leaf margins."
+  },
+  {
+    "scientific_name": "Cucurbita moschata",
+    "common_name": "Butternut Squash",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A variety of squash with a long neck and sweet orange flesh."
+  },
+  {
+    "scientific_name": "Daucus carota",
+    "common_name": "Karot",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with feathery green foliage and a long, orange taproot."
+  },
+  {
+    "scientific_name": "Schefflera arboricola",
+    "common_name": "Dwarf Umbrella Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Shrub with leaves arranged like an umbrella (8 leaflets)."
+  },
+  {
+    "scientific_name": "Mimosa pudica",
+    "common_name": "Makahiya",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Low-growing, thorny herb whose leaves fold inward when touched."
+  },
+  {
+    "scientific_name": "Gmelina arborea",
+    "common_name": "Gmelina",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A fast-growing tree with heart-shaped leaves and yellow flowers."
+  },
+  {
+    "scientific_name": "Lilium philippinense",
+    "common_name": "Philippine Lily",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "The native Philippine Lily, featuring large white trumpet-shaped flowers."
+  },
+  {
+    "scientific_name": "Vanda sanderiana",
+    "common_name": "Waling-Waling",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "The Waling-Waling; known for its large, flat, brownish-purple and pink flowers."
+  },
+  {
+    "scientific_name": "Vachellia farnesiana",
+    "common_name": "Sweet Acacia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A spiny shrub or tree with fragrant yellow puffball flowers."
+  },
+  {
+    "scientific_name": "Hibiscus tiliaceus",
+    "common_name": "Balibago",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large shrub or tree with heart-shaped leaves and yellow flowers that turn red.+2"
+  },
+  {
+    "scientific_name": "Alternanthera ficoidea",
+    "common_name": "Cucharita",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, bushy plant with colorful leaves, known as Cucharita."
+  },
+  {
+    "scientific_name": "Calophyllum inophyllum",
+    "common_name": "Bitaog",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large tree with thick, glossy leaves and white flowers."
+  },
+  {
+    "scientific_name": "Euphorbia tithymaloides",
+    "common_name": "Devil's Backbone",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Succulent shrub with zig-zagging stems and small, slipper-shaped flowers."
+  },
+  {
+    "scientific_name": "Copiapoa spp.",
+    "common_name": "Copiapoa",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Globe-shaped cactus native to deserts, often with a waxy or woolly top."
+  },
+  {
+    "scientific_name": "Syzygium aromaticum",
+    "common_name": "Clove Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree whose dried flower buds are used as a strong spice."
+  },
+  {
+    "scientific_name": "Oncidium spp.",
+    "common_name": "Dancing Lady",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Dancing Lady Orchids due to the unique shape of their yellow/brown lip."
+  },
+  {
+    "scientific_name": "Citrus reticulata",
+    "common_name": "Mandarin",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small citrus tree producing easy-to-peel Mandarin oranges."
+  },
+  {
+    "scientific_name": "Samanea saman 'Variegata'",
+    "common_name": "Variegated Rain Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Massive shade tree with leaflets featuring creamy white or yellow variegation.+1"
+  },
+  {
+    "scientific_name": "Epipremnum aureum 'Neon'",
+    "common_name": "Neon Pothos",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A pothos cultivar with bright, neon-yellow heart-shaped leaves."
+  },
+  {
+    "scientific_name": "Synedrella nodiflora",
+    "common_name": "Nodeweed",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Erect herb with yellow flower heads at the leaf axils."
+  },
+  {
+    "scientific_name": "Dillenia suffruticosa",
+    "common_name": "Shrubby Simpoh",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large-leafed shrub with showy yellow flowers and star-shaped pink fruits.+1"
+  },
+  {
+    "scientific_name": "Epiphyllum spp.",
+    "common_name": "Orchid Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic cactus with flat, leaf-like stems and large, showy nocturnal flowers."
+  },
+  {
+    "scientific_name": "Dendrobium anosmum",
+    "common_name": "Sanggumay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Known as Sanggumay; has long, pendulous stems and purple, raspberry-scented flowers."
+  },
+  {
+    "scientific_name": "Epipremnum aureum 'Marble Queen'",
+    "common_name": "Marble Queen Pothos",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A pothos with heavy white-to-cream variegation on the leaves."
+  },
+  {
+    "scientific_name": "Tamarindus indica",
+    "common_name": "Sampalok",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with fine leaflets and brown, pod-like fruit."
+  },
+  {
+    "scientific_name": "Cynometra ramiflora",
+    "common_name": "Balitbitan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Native tree with drooping, colorful young leaves."
+  },
+  {
+    "scientific_name": "Pteridium aquilinum",
+    "common_name": "Bracken Fern",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large fern with highly divided fronds."
+  },
+  {
+    "scientific_name": "Caladium bicolor",
+    "common_name": "Heart of Jesus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large, heart-shaped leaves with pink, white, or red centers."
+  },
+  {
+    "scientific_name": "Citrofortunella microcarpa",
+    "common_name": "Kalamansi",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small citrus tree with round, sour orange/green fruit."
+  },
+  {
+    "scientific_name": "Borreria laevis",
+    "common_name": "Buttonweed",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small herb with opposite leaves and tiny white flower clusters."
+  },
+  {
+    "scientific_name": "Saccharum officinarum",
+    "common_name": "Tubo (Sugarcane)",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A giant grass with thick, segmented, sugar-rich stalks."
+  },
+  {
+    "scientific_name": "Vanda Blue/Purple Hybrid",
+    "common_name": "Vanda Hybrid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic orchid with large, vibrant blue or purple-patterned flowers."
+  },
+  {
+    "scientific_name": "Dendrobium farmeri",
+    "common_name": "Farmer's Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An epiphytic orchid with club-shaped stems and clusters of pink/white flowers."
+  },
+  {
+    "scientific_name": "Hedyotis corymbosa",
+    "common_name": "Oldenlandia",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, branching herb with very narrow leaves."
+  },
+  {
+    "scientific_name": "Rubus fraxinifolius",
+    "common_name": "Mountain Raspberry",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Native raspberry with white flowers and red fruit."
+  },
+  {
+    "scientific_name": "Ipomoea triloba",
+    "common_name": "Morning Glory",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Vining weed with small, pink, bell-shaped flowers."
+  },
+  {
+    "scientific_name": "Ageratum conyzoides",
+    "common_name": "Bulak-manok",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Erect herb with hairy leaves and clusters of small, fuzzy blue or white flowers."
+  },
+  {
+    "scientific_name": "Ficus elastica 'Ruby'",
+    "common_name": "Ruby Rubber Tree",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A Rubber Tree cultivar with pink-to-red variegated leaves."
+  },
+  {
+    "scientific_name": "Momordica charantia",
+    "common_name": "Ampalaya",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with yellow flowers and bumpy, bitter green fruit."
+  },
+  {
+    "scientific_name": "Piliostigma malabaricum",
+    "common_name": "Alibangbang",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with distinctive butterfly-shaped leaves."
+  },
+  {
+    "scientific_name": "Saribus rotundifolius",
+    "common_name": "Anahaw",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Palm with large, glossy, fan-shaped leaves."
+  },
+  {
+    "scientific_name": "Hemerocallis fulva",
+    "common_name": "Daylily",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A perennial with arching leaves and orange, lily-like flowers."
+  },
+  {
+    "scientific_name": "Xanthium strumarium",
+    "common_name": "Cocklebur",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Broad-leafed herb with prickly, \"burred\" seeds."
+  },
+  {
+    "scientific_name": "Tamarindus indica 'Sweet'",
+    "common_name": "Sweet Tamarind",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A variety of tamarind tree that produces sweet rather than sour pods."
+  },
+  {
+    "scientific_name": "Heritiera littoralis",
+    "common_name": "Dungon-late",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A coastal tree with distinctive silver-undersided leaves."
+  },
+  {
+    "scientific_name": "Barringtonia asiatica",
+    "common_name": "Botong",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "A coastal tree with large leaves and \"shaving brush\" flowers."
+  },
+  {
+    "scientific_name": "Chrysalidocarpus lutescens",
+    "common_name": "Areca Palm",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Also known as Areca Palm, featuring feathery yellow-green fronds."
+  },
+  {
+    "scientific_name": "Ficus microcarpa",
+    "common_name": "Indian Laurel",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large tree with aerial roots and small, glossy leaves."
+  },
+  {
+    "scientific_name": "Bauhinia purpurea",
+    "common_name": "Butterfly Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with two-lobed leaves and large, orchid-like purple flowers.+2"
+  },
+  {
+    "scientific_name": "Phyllanthus urinaria",
+    "common_name": "Chamber Bitter",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small herb with leaves arranged in two rows like a fern."
+  },
+  {
+    "scientific_name": "Phyllanthus niruri",
+    "common_name": "Sampa-sampalukan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small, erect herb with many tiny leaves arranged in two rows."
+  },
+  {
+    "scientific_name": "Dendrobium 'Caesar'",
+    "common_name": "Dendrobium Hybrid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A common orchid hybrid known for its tall stems and purple/white flowers."
+  },
+  {
+    "scientific_name": "Mangifera indica",
+    "common_name": "Mango",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large canopy tree with long, dark green leaves."
+  },
+  {
+    "scientific_name": "Citrus maxima 'Magallanes'",
+    "common_name": "Magallanes Pomelo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A pomelo variety with thick-skinned, sweet, and juicy pink segments."
+  },
+  {
+    "scientific_name": "Hoya carnosa",
+    "common_name": "Wax Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Succulent vine with thick, waxy leaves and clusters of star-shaped flowers.+2"
+  },
+  {
+    "scientific_name": "Pentas lanceolata",
+    "common_name": "Starflower",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small shrub with clusters of star-shaped red/pink flowers."
+  },
+  {
+    "scientific_name": "Citrus maxima 'Red'",
+    "common_name": "Red Pomelo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A pomelo variety characterized by deep pink or red juicy flesh."
+  },
+  {
+    "scientific_name": "Ipomoea aquatica",
+    "common_name": "Kangkong",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Aquatic or semi-aquatic vine with hollow stems and arrow-shaped leaves."
+  },
+  {
+    "scientific_name": "Anthurium andraeanum",
+    "common_name": "Flamingo Flower",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Also called Flamingo Flower, known for shiny heart-shaped spathes."
+  },
+  {
+    "scientific_name": "Piper nigrum",
+    "common_name": "Black Pepper",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with leathery leaves and spikes of small fruits."
+  },
+  {
+    "scientific_name": "Brassica juncea",
+    "common_name": "Mustasa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with large, pungent, wavy green leaves."
+  },
+  {
+    "scientific_name": "Vinca major",
+    "common_name": "Evergreen Periwinkle",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Trailing vine with glossy leaves and violet-blue flowers."
+  },
+  {
+    "scientific_name": "Impatiens walleriana",
+    "common_name": "Busy Lizzie",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing plants with soft stems and flat-faced flowers."
+  },
+  {
+    "scientific_name": "Polyscias nodosa",
+    "common_name": "Malapapaya",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree with long, palm-like compound leaves."
+  },
+  {
+    "scientific_name": "Oryza sativa",
+    "common_name": "Rice",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A cereal grass grown in flooded paddies for its grain."
+  },
+  {
+    "scientific_name": "Saccharum sinense",
+    "common_name": "Uba Cane",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A variety of sugarcane with thinner, hardier stalks."
+  },
+  {
+    "scientific_name": "Jatropha integerrima",
+    "common_name": "Peregrina",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Shrub with variably shaped leaves and clusters of star-shaped red flowers.+2"
+  },
+  {
+    "scientific_name": "Rottboellia cochinchinensis",
+    "common_name": "Itchgrass",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tall, coarse grass with irritating hairs on the leaf sheaths."
+  },
+  {
+    "scientific_name": "Melocactus spp.",
+    "common_name": "Turk's Cap",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Globular cactus that develops a colorful, woolly \"cap\" or cephalium at the top."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00f1a Luz'",
+    "common_name": "Do\u00f1a Luz",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with large pink/peach bracts."
+  },
+  {
+    "scientific_name": "Dracaena sanderiana",
+    "common_name": "Lucky Bamboo",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Often sold as \"Lucky Bamboo,\" though it is not a true bamboo."
+  },
+  {
+    "scientific_name": "Colocasia esculenta",
+    "common_name": "Gabi (Taro)",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large, heart-shaped (elephant ear) leaves on thick stalks with an underground corm."
+  },
+  {
+    "scientific_name": "Hamelia patens",
+    "common_name": "Firebush",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large shrub with whorled leaves and tubular reddish-orange flowers.+2"
+  },
+  {
+    "scientific_name": "Pilea peperomioides",
+    "common_name": "Chinese Money Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A small plant with distinctive, circular, pancake-shaped green leaves."
+  },
+  {
+    "scientific_name": "Asparagus densiflorus",
+    "common_name": "Asparagus Fern",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Often called Asparagus Fern, featuring feathery, needle-like foliage."
+  },
+  {
+    "scientific_name": "Morinda citrifolia",
+    "common_name": "Noni",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small tree with large glossy leaves and lumpy white fruit."
+  },
+  {
+    "scientific_name": "Muntingia calabura",
+    "common_name": "Aratiles",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fast-growing small tree with soft leaves and small red berries."
+  },
+  {
+    "scientific_name": "Bulbophyllum spp.",
+    "common_name": "Bulbophyllum",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A diverse genus of orchids often with creeping rhizomes and unusual flowers."
+  },
+  {
+    "scientific_name": "Brassica rapa",
+    "common_name": "Pechay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with broad green leaves and thick, succulent white stalks."
+  },
+  {
+    "scientific_name": "Graptopetalum spp.",
+    "common_name": "Ghost Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing succulent forming thick, fleshy rosettes often in pastel colors."
+  },
+  {
+    "scientific_name": "Grammatophyllum speciosum",
+    "common_name": "Giant Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "The Giant Orchid; world's largest orchid, with massive pseudobulbs."
+  },
+  {
+    "scientific_name": "Syngonium podophyllum 'Neon'",
+    "common_name": "Neon Arrowhead",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Arrowhead-shaped leaves with pink or red-tinted foliage."
+  },
+  {
+    "scientific_name": "Albizia procera",
+    "common_name": "Akleng Parang",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "(Duplicate) Native tree with white/pale bark and delicate leaflets."
+  },
+  {
+    "scientific_name": "Vitis vinifera",
+    "common_name": "Grape Vine",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A climbing vine with broad leaves, producing clusters of berries."
+  },
+  {
+    "scientific_name": "Ziziphus mauritiana",
+    "common_name": "Mansanitas",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A spiny shrub or tree with small, round, apple-like fruits."
+  },
+  {
+    "scientific_name": "Musa paradisiaca 'Lakatan'",
+    "common_name": "Lakatan Banana",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A banana variety characterized by its high-quality, sweet yellow fruit."
+  },
+  {
+    "scientific_name": "Mangifera indica 'Pico'",
+    "common_name": "Pico Mango",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A mango variety with flatter, more fibrous but very sweet fruit."
+  },
+  {
+    "scientific_name": "Wrightia pubescens",
+    "common_name": "Lanete",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A tree with white, milky sap and high-quality white wood."
+  },
+  {
+    "scientific_name": "Zea mays",
+    "common_name": "Corn",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tall cereal grass producing large, grain-filled ears."
+  },
+  {
+    "scientific_name": "Lithops spp.",
+    "common_name": "Living Stones",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tiny succulents consisting of two thick leaves that resemble small stones."
+  },
+  {
+    "scientific_name": "Origanum vulgare",
+    "common_name": "Oregano",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A perennial herb with flavorful leaves used in various cuisines."
+  },
+  {
+    "scientific_name": "Thespesia populnea",
+    "common_name": "Portia Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with heart-shaped leaves and yellow flowers."
+  },
+  {
+    "scientific_name": "Heliotropium indicum",
+    "common_name": "Indian Heliotrope",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Hairy herb with a curved flower spike resembling a scorpion's tail."
+  },
+  {
+    "scientific_name": "Euphorbia milii",
+    "common_name": "Crown of Thorns",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Succulent with grey thorns, small leaves, and red flowers."
+  },
+  {
+    "scientific_name": "Rhynchelytrum repens",
+    "common_name": "Natal Grass",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Grass with beautiful, fluffy, reddish-pink flower plumes."
+  },
+  {
+    "scientific_name": "Phalaenopsis hieroglyphica",
+    "common_name": "Hieroglyphic Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Native orchid with petals featuring markings that look like script or hieroglyphs."
+  },
+  {
+    "scientific_name": "Calliandra haematocephala",
+    "common_name": "Powderpuff",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with pinnate leaves and \"powderpuff\" flowers made of long red stamens.+2"
+  },
+  {
+    "scientific_name": "Aglaonema 'Silver Queen'",
+    "common_name": "Silver Queen",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Decorative foliage plant with silver-streaked green leaves."
+  },
+  {
+    "scientific_name": "Maranta leuconeura",
+    "common_name": "Prayer Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Low-growing plant with leaves that fold upward at night like hands in prayer."
+  },
+  {
+    "scientific_name": "Sempervivum spp.",
+    "common_name": "Hens and Chicks",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Hardy succulents forming tight rosettes that produce many small offsets."
+  },
+  {
+    "scientific_name": "Sansevieria zeylanica",
+    "common_name": "Snake Plant Species",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A Snake Plant species with dark green, wavy horizontal bands."
+  },
+  {
+    "scientific_name": "Coriandrum sativum",
+    "common_name": "Wansoy",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small herb with delicate, feathery leaves and a distinct, strong aroma."
+  },
+  {
+    "scientific_name": "Apium graveolens",
+    "common_name": "Kintsay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herb with ribbed stalks and aromatic, divided green leaves."
+  },
+  {
+    "scientific_name": "Ixora 'Nora Grant'",
+    "common_name": "Nora Grant Ixora",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with large clusters of bright pink, star-shaped flowers.+1"
+  },
+  {
+    "scientific_name": "Alocasia macrorrhizos",
+    "common_name": "Biga",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large-leafed plant also known as Biga or Giant Taro."
+  },
+  {
+    "scientific_name": "Disocactus spp.",
+    "common_name": "Easter Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic cactus with arching stems and large, brightly colored tubular flowers."
+  },
+  {
+    "scientific_name": "Pimenta dioica",
+    "common_name": "Allspice",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree whose dried berries provide the flavor of cinnamon, cloves, and nutmeg."
+  },
+  {
+    "scientific_name": "Spathodea campanulata",
+    "common_name": "African Tulip Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fast-growing tree with large, orange-red, tulip-shaped flowers."
+  },
+  {
+    "scientific_name": "Yucca elephantipes",
+    "common_name": "Spineless Yucca",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Trunk-forming plant with sharp, sword-like green foliage."
+  },
+  {
+    "scientific_name": "Aleurites moluccana",
+    "common_name": "Lumbang",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "A tree producing oily nuts used in traditional lights and medicine."
+  },
+  {
+    "scientific_name": "Calopogonium mucunoides",
+    "common_name": "Calopo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Creeping, hairy vine with trifoliate leaves and small blue flowers."
+  },
+  {
+    "scientific_name": "Barleria prionitis",
+    "common_name": "Porcupine Flower",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Spiny shrub with orange/yellow flowers."
+  },
+  {
+    "scientific_name": "Schlumbergera spp.",
+    "common_name": "Holiday Cactus",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Epiphytic cactus with flat, segmented stems and colorful winter blooms."
+  },
+  {
+    "scientific_name": "Sechium edule",
+    "common_name": "Sayote",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with heart-shaped leaves and pear-shaped, pale green fruit."
+  },
+  {
+    "scientific_name": "Spathoglottis plicata",
+    "common_name": "Ground Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A terrestrial orchid with pleated, palm-like leaves and purple flowers."
+  },
+  {
+    "scientific_name": "Artocarpus blancoi",
+    "common_name": "Antipolo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Large tree with deeply lobed leaves."
+  },
+  {
+    "scientific_name": "Garcinia binucao",
+    "common_name": "Batuan",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Tree with thick, shiny leaves and round, sour fruit."
+  },
+  {
+    "scientific_name": "Syzygium cumini",
+    "common_name": "Duhat",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A tree producing dark purple, astringent-sweet fruits."
+  },
+  {
+    "scientific_name": "Sansevieria cylindrica",
+    "common_name": "African Spear",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Round, spear-like green leaves growing from the base."
+  },
+  {
+    "scientific_name": "Philodendron 'Prince of Orange'",
+    "common_name": "Prince of Orange",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Features leaves that change from orange to bronze to green as they mature."
+  },
+  {
+    "scientific_name": "Dioscorea alata",
+    "common_name": "Ube",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with heart-shaped leaves and purple-fleshed tubers."
+  },
+  {
+    "scientific_name": "Delonix regia",
+    "common_name": "Fire Tree",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Deciduous tree with fine, fern-like foliage and brilliant red-orange flowers."
+  },
+  {
+    "scientific_name": "Ceropegia woodii",
+    "common_name": "String of Hearts",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Trailing succulent vine with small, heart-shaped variegated leaves."
+  },
+  {
+    "scientific_name": "Philodendron 'Congo Red'",
+    "common_name": "Congo Red",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Self-heading philodendron with large, leathery, dark burgundy-to-green leaves."
+  },
+  {
+    "scientific_name": "Plumeria rubra",
+    "common_name": "Kalachuchi",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Tree with thick, succulent branches and very fragrant 5-petaled flowers."
+  },
+  {
+    "scientific_name": "Opuntia spp.",
+    "common_name": "Prickly Pear",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Cactus with flat, paddle-like stems often covered in spines and glochids."
+  },
+  {
+    "scientific_name": "Euphorbia hirta",
+    "common_name": "Gatas-gatas",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Small, hairy herb with reddish stems and milky sap."
+  },
+  {
+    "scientific_name": "Solanum lycopersicum",
+    "common_name": "Tomato",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Herbaceous plant with hairy stems and red, juicy fruit."
+  },
+  {
+    "scientific_name": "Guzmania spp.",
+    "common_name": "Guzmania",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Bromeliad with smooth-edged green leaves and a colorful central flower spike."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00ef\u00bf\u00bda Hilaria'",
+    "common_name": "",
+    "local_name": "",
+    "danger_level": "caution",
+    "description": ""
+  },
+  {
+    "scientific_name": "Cocos nucifera Dwarf",
+    "common_name": "Dwarf Coconut",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A low-growing variety of coconut that bears fruit at a young age."
+  },
+  {
+    "scientific_name": "Sedum morganianum",
+    "common_name": "Burro's Tail",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Trailing succulent with long stems covered in plump, tear-drop shaped leaves."
+  },
+  {
+    "scientific_name": "Cyperus iria",
+    "common_name": "Rice Flatsedge",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Annual sedge with yellowish-green flower clusters."
+  },
+  {
+    "scientific_name": "Monstera deliciosa 'Borsigiana'",
+    "common_name": "Borsigiana Monstera",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Vining plant with large, split and perforated heart-shaped leaves.+1"
+  },
+  {
+    "scientific_name": "Cupressus lusitanica",
+    "common_name": "Cedar of Goa",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An evergreen conifer with dense, bluish-green foliage."
+  },
+  {
+    "scientific_name": "Shorea guiso",
+    "common_name": "Guijo",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A large dipterocarp tree with high-quality timber."
+  },
+  {
+    "scientific_name": "Sorghum bicolor",
+    "common_name": "Sorghum",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A cereal grass with broad leaves and dense clusters of grain seeds."
+  },
+  {
+    "scientific_name": "Psidium guajava",
+    "common_name": "Guava",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Small tree with peeling bark and square stems."
+  },
+  {
+    "scientific_name": "Syngonium podophyllum",
+    "common_name": "Arrowhead Plant",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Creeping vine; leaves change from heart to arrow shape."
+  },
+  {
+    "scientific_name": "Adenium obesum",
+    "common_name": "Desert Rose",
+    "local_name": "",
+    "danger_level": "Toxic",
+    "description": "Succulent shrub with a swollen base and pink funnel flowers."
+  },
+  {
+    "scientific_name": "Amaranthus spinosus",
+    "common_name": "Uray",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Erect herb with sharp spines at the base of the leaves."
+  },
+  {
+    "scientific_name": "Abelmoschus moschatus",
+    "common_name": "Musk Mallow",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Shrub with large, hibiscus-like yellow flowers."
+  },
+  {
+    "scientific_name": "Acanthocereus tetragonus",
+    "common_name": "Fairy Castle Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Miniature columnar cactus with many small, crowded branches."
+  },
+  {
+    "scientific_name": "Allium ampeloprasum",
+    "common_name": "Leeks",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A vegetable with long, flat green leaves and a thick white base."
+  },
+  {
+    "scientific_name": "Raphanus sativus",
+    "common_name": "Labanos",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fast-growing herb with rough leaves and a crisp, white, pungent root."
+  },
+  {
+    "scientific_name": "Dillenia philippinensis",
+    "common_name": "Katmon",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Medium tree with large, thick, serrated leaves and large white flowers."
+  },
+  {
+    "scientific_name": "Euonymus indicus",
+    "common_name": "Indian Spindle",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Native evergreen shrub or small tree with glossy leaves."
+  },
+  {
+    "scientific_name": "Dendrobium superbum",
+    "common_name": "Superb Dendrobium",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A native orchid with large, fragrant purple flowers (often used interchangeably with anosmum)."
+  },
+  {
+    "scientific_name": "Phalaenopsis 'Purple Stripe'",
+    "common_name": "Purple Stripe Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A Moth Orchid cultivar with distinct purple stripes on the petals."
+  },
+  {
+    "scientific_name": "Chlorophytum comosum 'Variegatum'",
+    "common_name": "Spider Plant",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Grass-like plant with arching green leaves featuring white central stripes.+1"
+  },
+  {
+    "scientific_name": "Terminalia calamansanai",
+    "common_name": "Kalamansanay",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A large forest tree with durable wood."
+  },
+  {
+    "scientific_name": "Adiantum raddianum",
+    "common_name": "Maidenhair Fern",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Delicate fern with many tiny, fan-shaped green leaflets."
+  },
+  {
+    "scientific_name": "Celosia argentea",
+    "common_name": "Lagos Spinach",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Erect herb with silver-white or pink flower spikes."
+  },
+  {
+    "scientific_name": "Mussaenda 'Do\u00f1a Hilaria'",
+    "common_name": "Do\u00f1a Hilaria",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A hybrid shrub featuring showy, colorful floral bracts."
+  },
+  {
+    "scientific_name": "Antigonon leptopus",
+    "common_name": "Cadena de Amor",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Climbing vine with heart-shaped leaves and sprays of pink or white flowers.+2"
+  },
+  {
+    "scientific_name": "Spathoglottis plicata 'Purple'",
+    "common_name": "Purple Ground Orchid",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Terrestrial orchid with pleated leaves and clusters of purple flowers.+2"
+  },
+  {
+    "scientific_name": "Ferocactus spp.",
+    "common_name": "Barrel Cactus",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "Large, barrel-shaped cactus with prominent ribs and thick, often hooked spines."
+  },
+  {
+    "scientific_name": "Commelina benghalensis",
+    "common_name": "Day Flower",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "Fleshy, creeping herb with small, bright blue flowers."
+  },
+  {
+    "scientific_name": "Salvia officinalis",
+    "common_name": "Sage",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "An evergreen subshrub with woody stems and grayish leaves."
+  },
+  {
+    "scientific_name": "Mentha piperita",
+    "common_name": "Peppermint",
+    "local_name": "",
+    "danger_level": "Safe",
+    "description": "A hybrid mint known for its high menthol content and sharp aroma."
+  },
+  {
+    "scientific_name": "Philodendron 'Birkin'",
+    "common_name": "Birkin Philodendron",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A popular cultivar featuring dark green leaves with white pinstripe variegation."
+  },
+  {
+    "scientific_name": "Senecio rowleyanus",
+    "common_name": "String of Pearls",
+    "local_name": "",
+    "danger_level": "Caution",
+    "description": "A trailing succulent with stems covered in small, pea-like spherical leaves."
+  }
+]

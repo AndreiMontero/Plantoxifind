@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "role",
+        "AttributeDataType": "String",
+        "Mutable": true,
+        "StringAttributeConstraints": {
+            "MinLength": "1",
+            "MaxLength": "20"
+        }
+    }
+]

@@ -1,0 +1,51 @@
+# Ignore node_modules
+node_modules/
+
+# Ignore build artifacts
+build/
+.next/
+dist/
+.dart_tool/
+.pub-cache/
+.packages
+
+# Ignore Python
+__pycache__/
+*.pyc
+.venv
+venv/
+
+# Ignore environment & secret config files
+.env
+.env.*
+!.env.example
+mobile/env.json
+admin/.env.local
+backend/.env
+docs/rootkey.csv
+
+# Ignore temporary and editor files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Ignore local aws/serverless state
+.aws-sam/
+.serverless/
+
+# Ignore outputs
+*.apk
+*.aab
+*.ipa
+*.zip
+.deploy-*
+.deploy-*/
+backend/backups/
+
+# Ignore dataset and local artifacts
+dataset/
+train_efficientnet.ipynb
+_quarantine_trash/
+_quarantine_ai_outliers/
+.kotlin/

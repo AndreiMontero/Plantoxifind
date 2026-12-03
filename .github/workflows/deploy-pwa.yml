@@ -1,0 +1,42 @@
+name: Deploy PlanToxiFind PWA to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: |
+          cd mobile
+          flutter pub get
+
+      - name: Build Flutter Web (PWA)
+        run: |
+          cd mobile
+          DART_DEFINES=""
+          if [ -n "${{ secrets.API_BASE_URL }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=API_BASE_URL=${{ secrets.API_BASE_URL }}"; fi
+          if [ -n "${{ secrets.COGNITO_USER_POOL_ID }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=COGNITO_USER_POOL_ID=${{ secrets.COGNITO_USER_POOL_ID }}"; fi
+          if [ -n "${{ secrets.COGNITO_CLIENT_ID }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=COGNITO_CLIENT_ID=${{ secrets.COGNITO_CLIENT_ID }}"; fi
+          flutter build web --release --base-href "/" $DART_DEFINES
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./mobile/build/web
+          publish_branch: gh-pages

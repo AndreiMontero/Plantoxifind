@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: |
+          cd mobile
+          flutter pub get
+
+      - name: Build Android Release APK
+        run: |
+          cd mobile
+          DART_DEFINES=""
+          if [ -n "${{ secrets.API_BASE_URL }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=API_BASE_URL=${{ secrets.API_BASE_URL }}"; fi
+          if [ -n "${{ secrets.COGNITO_USER_POOL_ID }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=COGNITO_USER_POOL_ID=${{ secrets.COGNITO_USER_POOL_ID }}"; fi
+          if [ -n "${{ secrets.COGNITO_CLIENT_ID }}" ]; then DART_DEFINES="$DART_DEFINES --dart-define=COGNITO_CLIENT_ID=${{ secrets.COGNITO_CLIENT_ID }}"; fi
+          flutter build apk --release $DART_DEFINES
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlanToxiFind-Android-APK
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

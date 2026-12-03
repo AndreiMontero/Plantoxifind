@@ -1,0 +1,2152 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  PlanToxiFind Backend
+  Serverless architecture for toxic plant identification app.
+
+Parameters:
+  AllowedCorsOrigin:
+    Type: String
+    Default: "*"
+    Description: Allowed CORS origin for API Gateway, S3 uploads, and Lambda responses.
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+    Runtime: python3.11
+    Environment:
+      Variables:
+        ALLOWED_ORIGIN: !Ref AllowedCorsOrigin
+
+Resources:
+  # DynamoDB Table for Plant Submissions
+  SubmissionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindSubmissions
+      AttributeDefinitions:
+        - AttributeName: submission_id
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+        - AttributeName: post_type
+          AttributeType: S
+        - AttributeName: user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: submission_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: StatusTimestampIndex
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: TypeTimestampIndex
+          KeySchema:
+            - AttributeName: post_type
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: UserTimestampIndex
+          KeySchema:
+            - AttributeName: user_id
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # DynamoDB Table for Plant Information (500 species)
+  # Stores: Common name, Scientific name, Toxic level icon, How it's toxic, Description
+  PlantsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindPlants
+      AttributeDefinitions:
+        - AttributeName: scientific_name
+          AttributeType: S
+        - AttributeName: toxic_level
+          AttributeType: S
+      KeySchema:
+        - AttributeName: scientific_name
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: ToxicLevelIndex
+          KeySchema:
+            - AttributeName: toxic_level
+              KeyType: HASH
+            - AttributeName: scientific_name
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # DynamoDB Table for Post Interactions (Likes & Favorites)
+  InteractionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindInteractions
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+        - AttributeName: target_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+        - AttributeName: target_id
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+
+  # DynamoDB Table for Admin Audit Logs
+  AdminLogsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindAdminLogs
+      AttributeDefinitions:
+        - AttributeName: log_id
+          AttributeType: S
+        - AttributeName: log_type
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: log_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: TimestampIndex
+          KeySchema:
+            - AttributeName: log_type
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # DynamoDB Table for In-Field Scan Feedback Telemetry
+  ScanFeedbackTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindScanFeedback
+      AttributeDefinitions:
+        - AttributeName: feedback_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: feedback_id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  # DynamoDB Table for durable moderation report history
+  ReportEventsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindReportEvents
+      AttributeDefinitions:
+        - AttributeName: report_id
+          AttributeType: S
+        - AttributeName: submission_id
+          AttributeType: S
+        - AttributeName: event_type
+          AttributeType: S
+        - AttributeName: reported_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: report_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: SubmissionIndex
+          KeySchema:
+            - AttributeName: submission_id
+              KeyType: HASH
+            - AttributeName: reported_at
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: TimelineIndex
+          KeySchema:
+            - AttributeName: event_type
+              KeyType: HASH
+            - AttributeName: reported_at
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # API Gateway
+  PlantApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      # Stage-level throttling to prevent API spam.
+      # BurstLimit: max concurrent requests allowed at once.
+      # RateLimit: sustained requests per second across all users.
+      # These limits apply BEFORE Lambda is invoked, so abuse costs you nothing.
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingBurstLimit: 20    # max concurrent spike
+          ThrottlingRateLimit: 10     # sustained req/sec (all users combined)
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt UserPool.Arn
+        AddDefaultAuthorizerToCorsPreflight: false
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+        AllowOrigin: !Sub "'${AllowedCorsOrigin}'"
+
+  # Lambda: Report Submission
+  ReportSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.report_submission.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportEventsTable
+      Events:
+        ReportSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /report
+            Method: post
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+
+
+  # Lambda: Submit Plant (User)
+  SubmitPlantFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.submission.lambda_handler
+      Timeout: 25
+      MemorySize: 512
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlantsTable
+        - S3WritePolicy:
+            BucketName: !Ref PlantImagesBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - rekognition:DetectModerationLabels
+              Resource: "*"
+      Events:
+        PostSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /submit
+            Method: post
+      Environment:
+        Variables:
+          UPLOAD_BUCKET: !Ref PlantImagesBucket
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          PLANTS_TABLE: !Ref PlantsTable
+
+  # S3 Bucket for User Uploads
+  PlantImagesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "plant-toxifind-uploads-${AWS::AccountId}-${AWS::Region}"
+      # Public access blocks are OFF so the bucket policy below can grant
+      # selective public read. PRC ID images are explicitly denied below.
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - "*"
+            AllowedMethods:
+              - PUT
+              - POST
+              - GET
+            AllowedOrigins:
+              - !Ref AllowedCorsOrigin
+  
+  # Bucket policy: public read for public image prefixes, explicit DENY for PRC IDs & selfies.
+  PlantImagesBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PlantImagesBucket
+      PolicyDocument:
+        Statement:
+          # DENY public/anonymous access to sensitive PRC ID & selfie verification images.
+          - Sid: DenyPublicPrcImages
+            Effect: Deny
+            Principal: "*"
+            Action: s3:GetObject
+            Resource:
+              - !Sub "${PlantImagesBucket.Arn}/prc_images/*"
+              - !Sub "${PlantImagesBucket.Arn}/verification_selfies/*"
+            Condition:
+              StringNotLikeIfExists:
+                aws:PrincipalArn: !Sub "arn:aws:iam::${AWS::AccountId}:*"
+          # ALLOW public read only for public image prefixes.
+          - Sid: AllowPublicImages
+            Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource:
+              - !Sub "${PlantImagesBucket.Arn}/submissions/*"
+              - !Sub "${PlantImagesBucket.Arn}/profile-pictures/*"
+              - !Sub "${PlantImagesBucket.Arn}/profiles/*"
+              - !Sub "${PlantImagesBucket.Arn}/plant-references/*"
+              - !Sub "${PlantImagesBucket.Arn}/plant-references-full/*"
+              - !Sub "${PlantImagesBucket.Arn}/dataset/*"
+
+
+  # S3 Bucket for TFLite Models
+  ModelsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "plant-toxifind-models-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - "*"
+            AllowedMethods:
+              - GET
+            AllowedOrigins:
+              - !Ref AllowedCorsOrigin
+
+  # Public read access for production models
+  ModelsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ModelsBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub "${ModelsBucket.Arn}/production/*"
+
+
+  # Lambda: Get Pending Submissions (Expert)
+  GetPendingSubmissionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.get_submissions.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+      Events:
+        GetPending:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/submissions
+            Method: get
+
+  # Lambda: Review Submission (Expert)
+  ReviewSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.review_submission.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Events:
+        PostReview:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/review
+            Method: post
+
+  # DynamoDB Table for Comments
+  CommentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindComments
+      AttributeDefinitions:
+        - AttributeName: comment_id
+          AttributeType: S
+        - AttributeName: submission_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: comment_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: SubmissionCommentsIndex
+          KeySchema:
+            - AttributeName: submission_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # Lambda: Add Comment (Expert)
+  AddCommentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.comments.add_comment_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+      Events:
+        PostComment:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /comments
+            Method: post
+
+
+  # Lambda: Get Comments (All)
+  GetCommentsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.comments.get_comments_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+      Events:
+        GetComments:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /comments/{submission_id}
+            Method: get
+            Auth:
+              Authorizer: NONE
+
+  # Lambda: Endorse Comment (Expert)
+  EndorseCommentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.comments.endorse_comment_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+      Events:
+        PostEndorsement:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /comments/endorse
+            Method: post
+
+  # Lambda: Report Comment (Authenticated Users)
+  ReportCommentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.comments.report_comment_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+      Events:
+        ReportComment:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /comment/{comment_id}/report
+            Method: post
+
+  # Lambda: Get Verification Candidates (Expert)
+  GetCandidatesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.verification.get_candidates_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+      Events:
+        GetCandidates:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/verification/candidates
+            Method: get
+
+  # Lambda: Approve Candidate (Expert)
+  ApproveCandidateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.verification.approve_candidate_handler
+      Timeout: 30
+      MemorySize: 512
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlantsTable
+        - S3CrudPolicy:
+            BucketName: !Ref PlantImagesBucket
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+          UPLOAD_BUCKET: !Ref PlantImagesBucket
+          PLANTS_TABLE: !Ref PlantsTable
+      Events:
+        ApproveCandidate:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/verification/approve
+            Method: post
+
+  # Lambda: Reject Candidate (Expert)
+  RejectCandidateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.verification.reject_candidate_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+      Events:
+        RejectCandidate:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/verification/reject
+            Method: post
+
+  # Lambda: Get Expert-Approved Items Pending Admin Merge
+  DatasetGetPendingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.dataset_merge.get_pending_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+      Events:
+        GetPending:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/dataset/pending
+            Method: get
+
+  # Lambda: Merge Expert-Approved Image to Dataset Folder
+  DatasetMergeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.dataset_merge.merge_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - S3CrudPolicy:
+            BucketName: !Ref PlantImagesBucket
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          UPLOAD_BUCKET: !Ref PlantImagesBucket
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Events:
+        MergeToDataset:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/dataset/merge
+            Method: post
+
+  # Lambda: Reject Expert-Approved Item from Dataset
+  DatasetRejectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.dataset_merge.reject_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Events:
+        RejectFromDataset:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/dataset/reject
+            Method: post
+
+  # Lambda: Get Merged Dataset Items
+  DatasetGetMergedFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.dataset_merge.get_merged_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+      Events:
+        GetMerged:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/dataset/merged
+            Method: get
+
+  # Lambda: Delete Image from Dataset Folder
+  DatasetDeleteFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.dataset_merge.delete_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - S3CrudPolicy:
+            BucketName: !Ref PlantImagesBucket
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          UPLOAD_BUCKET: !Ref PlantImagesBucket
+      Events:
+        DeleteFromDataset:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/dataset/delete
+            Method: post
+
+  # Lambda: Get Reported Submissions (Admin)
+  GetReportedSubmissionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Fetches all submissions with REPORTED status (v2)"
+      Timeout: 30
+      CodeUri: src/
+      Handler: handlers.get_reported.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref CommentsTable
+      Events:
+        GetReported:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          COMMENTS_TABLE: !Ref CommentsTable
+
+  # Lambda: Delete Submission (User/Admin)
+  DeleteSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Handles deletion of submissions by owner or admin (with comment cleanup)"
+      CodeUri: src/
+      Handler: handlers.admin.delete_submission_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        DeleteSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /submit/{submission_id}
+            Method: delete
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          COMMENTS_TABLE: !Ref CommentsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  # Lambda: Dismiss Reports (Admin)
+  DismissSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Dismisses reports for a submission"
+      CodeUri: src/
+      Handler: handlers.admin.dismiss_submission_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportEventsTable
+      Events:
+        DismissSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/dismiss/{submission_id}
+            Method: post
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+
+  # Lambda: Dismiss Comment Reports (Admin)
+  DismissCommentReportsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Dismisses reports for a comment"
+      CodeUri: src/
+      Handler: handlers.admin.dismiss_comment_reports_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+      Events:
+        DismissCommentReports:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/comments/{comment_id}/reports/dismiss
+            Method: post
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+
+  # Lambda: Dashboard Stats (Admin)
+  StatsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns dashboard statistics using efficient COUNT queries"
+      CodeUri: src/
+      Handler: handlers.admin.stats_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:ListUsers
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        GetStats:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/stats
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+
+  # Lambda: Analytics Dashboard (Admin)
+  AnalyticsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns analytics data for admin dashboard (overview + moderation + dataset)"
+      Timeout: 30
+      CodeUri: src/
+      Handler: handlers.analytics.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref NotificationsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ReportEventsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ScanFeedbackTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:ListUsers
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        GetAnalytics:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/analytics
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          COMMENTS_TABLE: !Ref CommentsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+          FEEDBACK_TABLE: !Ref ScanFeedbackTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+
+  # Lambda: Admin Audit Logs
+  GetAdminLogsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns paginated admin audit log entries"
+      CodeUri: src/
+      Handler: handlers.admin_logs.get_logs_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref AdminLogsTable
+      Events:
+        GetAdminLogs:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/logs
+            Method: get
+      Environment:
+        Variables:
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+
+  # Lambda: Record Scan Feedback Telemetry
+  ScanFeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Records anonymous mobile plant validation feedback"
+      CodeUri: src/
+      Handler: handlers.scan_feedback.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ScanFeedbackTable
+      Events:
+        PostFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /feedback/scan
+            Method: post
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          FEEDBACK_TABLE: !Ref ScanFeedbackTable
+
+  # Lambda: Admin Plants Database Viewer
+  AdminPlantsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Lists all plants with search and filtering for admin dashboard"
+      Timeout: 15
+      CodeUri: src/
+      Handler: handlers.admin_plants.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlantsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+      Events:
+        GetAdminPlants:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/plants
+            Method: get
+        CreateAdminPlant:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/plants
+            Method: post
+        UpdateAdminPlant:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/plants/{scientific_name}
+            Method: put
+        DeleteAdminPlant:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/plants/{scientific_name}
+            Method: delete
+      Environment:
+        Variables:
+          PLANTS_TABLE: !Ref PlantsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+
+  # Lambda: Delete Comment (Admin)
+  DeleteCommentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.admin.delete_comment_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+      Events:
+        DeleteComment:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/comments/{comment_id}
+            Method: delete
+      Environment:
+        Variables:
+          COMMENTS_TABLE: !Ref CommentsTable
+
+  # Lambda: List Users (Admin)
+  ListUsersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.users.list_users_handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          BANS_TABLE: !Ref BansTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref BansTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:ListUsers
+              - cognito-idp:AdminGetUser
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        ListUsers:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users
+            Method: get
+
+  # Lambda: Update User Role (Admin)
+  UpdateUserRoleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.users.update_user_role_handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminUpdateUserAttributes
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        UpdateUserRole:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/role
+            Method: put
+
+  # Lambda: Disable User (Admin)
+  DisableUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.users.disable_user_handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminDisableUser
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        DisableUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/{username}/disable
+            Method: post
+
+  # Lambda: Enable User (Admin)
+  EnableUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.users.enable_user_handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminEnableUser
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        EnableUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/{username}/enable
+            Method: post
+
+  # Lambda: Delete User (Admin)
+  DeleteUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.users.delete_user_handler
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminDeleteUser
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        DeleteUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/{username}
+            Method: delete
+
+  # Lambda: List Pending Verifications (Admin)
+  ListPendingVerificationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.expert_verification.list_pending_verifications_handler
+      Environment:
+        Variables:
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - S3ReadPolicy:
+            BucketName: !Ref PlantImagesBucket
+      Events:
+        ListPending:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/verifications/pending
+            Method: get
+
+  # Lambda: Approve Verification (Admin)
+  ApproveVerificationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.expert_verification.approve_verification_handler
+      Environment:
+        Variables:
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminUpdateUserAttributes
+            Resource: !GetAtt UserPool.Arn
+      Events:
+        ApproveVerification:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/verifications/{verification_id}/approve
+            Method: put
+
+  # Lambda: Reject Verification (Admin)
+  RejectVerificationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.expert_verification.reject_verification_handler
+      Environment:
+        Variables:
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        RejectVerification:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/verifications/{verification_id}/reject
+            Method: put
+
+  # Lambda: Submit Verification Request (Mobile - Phase 2)
+  SubmitVerificationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Handles expert verification submissions"
+      CodeUri: src/
+      Handler: handlers.expert_verification.submit_verification_request_handler
+      Environment:
+        Variables:
+          BUCKET_NAME: !Ref PlantImagesBucket
+          VERIFICATIONS_TABLE_NAME: !Ref VerificationRequestsTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VerificationRequestsTable
+        - S3WritePolicy:
+            BucketName: !Ref PlantImagesBucket
+      Events:
+        SubmitVerification:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /expert/verification/submit
+            Method: post
+
+  # Verification Requests Table
+  VerificationRequestsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindVerificationRequests
+      AttributeDefinitions:
+        - AttributeName: verification_id
+          AttributeType: S
+        - AttributeName: user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: verification_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: UserIdIndex
+          KeySchema:
+            - AttributeName: user_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # Users Table (Profiles, Roles)
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindUsers
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+        - AttributeName: email
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: EmailIndex
+          KeySchema:
+            - AttributeName: email
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # Cognito User Pool
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: PlanToxiFindUserPool
+      AutoVerifiedAttributes:
+        - email
+      EmailConfiguration:
+        EmailSendingAccount: COGNITO_DEFAULT
+      LambdaConfig:
+        CustomMessage: !GetAtt CustomMessageFunction.Arn
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          RequireUppercase: true
+
+  # Cognito User Pool Client
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: PlanToxiFindMobileApp
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_SRP_AUTH
+      ReadAttributes:
+        - email
+        - name
+        - picture
+        - preferred_username
+        - custom:role
+
+  # Lambda: Cognito Custom Message (HTML Emails)
+  CustomMessageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Custom HTML email templates for Cognito triggers"
+      CodeUri: src/
+      Handler: handlers.custom_message.lambda_handler
+
+  # Permission for Cognito to invoke CustomMessage Lambda
+  CustomMessagePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt CustomMessageFunction.Arn
+      Principal: cognito-idp.amazonaws.com
+      SourceArn: !GetAtt UserPool.Arn
+
+  # Lambda: Get Plant Information
+  GetPlantInfoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.plants.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlantsTable
+      Events:
+        GetPlant:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/plants/{name}
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          PLANTS_TABLE: !Ref PlantsTable
+
+  # Lambda: Search Plants
+  SearchPlantsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.search_plants.lambda_handler
+      Timeout: 15
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlantsTable
+      Events:
+        SearchPlants:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/plants/search
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          PLANTS_TABLE: !Ref PlantsTable
+
+  # Lambda: Get Model Version
+  GetModelVersionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.model_version.lambda_handler
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref ModelsBucket
+      Events:
+        GetModelVersion:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/model/version
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          MODELS_BUCKET: !Ref ModelsBucket
+
+  # Lambda: Update User Profile
+  UpdateProfileFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.update_profile.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cognito-idp:AdminUpdateUserAttributes
+                - cognito-idp:ListUsers
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        UpdateProfile:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/profile/update
+            Method: post
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          USERS_TABLE: !Ref UsersTable
+          PROFILE_BUCKET: !Ref PlantImagesBucket
+
+  # Lambda: Get Profile Picture Upload URL
+  GetUploadUrlFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.update_profile.get_upload_url_handler
+      Policies:
+        - S3WritePolicy:
+            BucketName: !Ref PlantImagesBucket
+      Events:
+        GetUploadUrl:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/profile/upload-url
+            Method: get
+      Environment:
+        Variables:
+          PROFILE_BUCKET: !Ref PlantImagesBucket
+
+
+  # DynamoDB Table for System Configuration
+  SystemConfigTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindSystemConfig
+      AttributeDefinitions:
+        - AttributeName: config_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: config_id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  # Lambda: Get System Settings (Admin)
+  GetSettingsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.settings.get_settings_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SystemConfigTable
+      Environment:
+        Variables:
+          SETTINGS_TABLE: !Ref SystemConfigTable
+      Events:
+        GetSettings:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/settings
+            Method: get
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  # Lambda: Update System Settings (Admin)
+  UpdateSettingsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.settings.update_settings_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SystemConfigTable
+      Environment:
+        Variables:
+          SETTINGS_TABLE: !Ref SystemConfigTable
+      Events:
+        UpdateSettings:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/settings
+            Method: put
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  # Notifications Table
+  NotificationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindNotifications
+      AttributeDefinitions:
+        - AttributeName: notification_id
+          AttributeType: S
+        - AttributeName: user_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: notification_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: UserNotificationsIndex
+          KeySchema:
+            - AttributeName: user_id
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      BillingMode: PAY_PER_REQUEST
+
+  # Bans Table
+  BansTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: PlanToxiFindBans
+      AttributeDefinitions:
+        - AttributeName: username
+          AttributeType: S
+      KeySchema:
+        - AttributeName: username
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  # Users: Ban
+  BanUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Bans a user for a specified number of days"
+      CodeUri: src/
+      Handler: handlers.ban_user.ban_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref BansTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminDisableUser
+            Resource: !Sub arn:aws:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/${UserPool}
+      Events:
+        BanUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/{username}/ban
+            Method: post
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          BANS_TABLE: !Ref BansTable
+
+  # Users: Ban Info (public, no auth)
+  BanInfoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns ban details for a given email — public, no auth"
+      CodeUri: src/
+      Handler: handlers.ban_user.ban_info_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref BansTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:ListUsers
+            Resource: !Sub arn:aws:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/${UserPool}
+      Events:
+        GetBanInfo:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /ban-info
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          BANS_TABLE: !Ref BansTable
+
+  # Users: Unban
+  UnbanUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Unbans a user and removes their ban record"
+      CodeUri: src/
+      Handler: handlers.ban_user.unban_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref BansTable
+        - Statement:
+          - Effect: Allow
+            Action:
+              - cognito-idp:AdminEnableUser
+            Resource: !Sub arn:aws:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/${UserPool}
+      Events:
+        UnbanUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/users/{username}/unban
+            Method: post
+      Environment:
+        Variables:
+          COGNITO_USER_POOL_ID: !Ref UserPool
+          BANS_TABLE: !Ref BansTable
+
+  # Moderation: Flag for Appeal
+  FlagForAppealFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Flags a reported post for user appeal and sends notification"
+      CodeUri: src/
+      Handler: handlers.moderation.flag_for_appeal_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportEventsTable
+      Events:
+        FlagForAppeal:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/moderate/flag
+            Method: post
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+
+  # Moderation: Permanent Delete
+  PermanentDeleteFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Permanently deletes a post and sends warning notification to user"
+      CodeUri: src/
+      Handler: handlers.moderation.permanent_delete_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AdminLogsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportEventsTable
+      Events:
+        PermanentDelete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/moderate/delete
+            Method: post
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          COMMENTS_TABLE: !Ref CommentsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+          ADMIN_LOGS_TABLE: !Ref AdminLogsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+
+  # Notifications: Get User Notifications
+  GetNotificationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns all moderation notifications for the authenticated user"
+      CodeUri: src/
+      Handler: handlers.notifications.get_notifications_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        GetNotifications:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /notifications
+            Method: get
+      Environment:
+        Variables:
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  # Notifications: Dismiss
+  DismissNotificationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Permanently deletes a notification for the authenticated user"
+      CodeUri: src/
+      Handler: handlers.notifications.dismiss_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        DismissNotification:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /notifications/{notification_id}
+            Method: delete
+      Environment:
+        Variables:
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  # Notifications: Mark as Read
+  MarkNotificationReadFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Marks a notification as read for the authenticated user"
+      CodeUri: src/
+      Handler: handlers.notifications.mark_read_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        MarkRead:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /notifications/read
+            Method: post
+      Environment:
+        Variables:
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  # Notifications: Mark All as Read
+  MarkAllNotificationsReadFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Marks all notifications as read for the authenticated user"
+      CodeUri: src/
+      Handler: handlers.notifications.mark_all_read_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        MarkAllRead:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /notifications/read-all
+            Method: post
+      Environment:
+        Variables:
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  # User: Get Own Submission (even if FLAGGED/hidden)
+  GetOwnSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns a submission only if the caller is the post owner"
+      CodeUri: src/
+      Handler: handlers.moderation.get_own_submission_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        GetOwnSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /submit/{submission_id}/mine
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  # User: Edit Own Submission (appeal flagged post)
+  EditSubmissionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Lets post owner edit text/image and restore FLAGGED post to VERIFIED"
+      CodeUri: src/
+      Handler: handlers.moderation.edit_submission_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - S3WritePolicy:
+            BucketName: !Ref PlantImagesBucket
+      Events:
+        EditSubmission:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /submit/{submission_id}/edit
+            Method: put
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          UPLOAD_BUCKET: !Ref PlantImagesBucket
+
+  # Post Interactions (Like / Favorite)
+  InteractPostFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Like/unlike or favorite/unfavorite a post"
+      CodeUri: src/
+      Handler: handlers.interactions.interact_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref InteractionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        InteractPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /submit/{submission_id}/interact
+            Method: post
+      Environment:
+        Variables:
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  InteractCommentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Like/unlike a comment"
+      CodeUri: src/
+      Handler: handlers.interactions.comment_interact_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref InteractionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CommentsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NotificationsTable
+      Events:
+        InteractComment:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /comment/{comment_id}/interact
+            Method: post
+      Environment:
+        Variables:
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+          COMMENTS_TABLE: !Ref CommentsTable
+          NOTIFICATIONS_TABLE: !Ref NotificationsTable
+
+  EndorseTipFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Expert/admin endorsement for educational tips"
+      CodeUri: src/
+      Handler: handlers.interactions.tip_endorse_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        EndorseTip:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /tips/{submission_id}/endorse
+            Method: post
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  GetUserPostsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns posts for the authenticated user using UserTimestampIndex"
+      CodeUri: src/
+      Handler: handlers.get_user_posts.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        GetUserPosts:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /user/posts
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  GetUserInteractionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns which posts a user has liked and favorited"
+      CodeUri: src/
+      Handler: handlers.interactions.get_user_interactions_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref InteractionsTable
+      Events:
+        GetInteractions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /user/interactions
+            Method: get
+      Environment:
+        Variables:
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+
+  GetUserFavoritesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns full post data for a user's favorited posts"
+      CodeUri: src/
+      Handler: handlers.interactions.get_user_favorites_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref InteractionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        GetFavorites:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /user/favorites
+            Method: get
+      Environment:
+        Variables:
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  # Community Search & Public Profiles
+  CommunitySearchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Searches public community posts"
+      CodeUri: src/
+      Handler: handlers.community_search.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        CommunitySearch:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/community/search
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  PublicUsersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Handles public user search"
+      CodeUri: src/
+      Handler: handlers.public_users.search_users_handler
+      Timeout: 15
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref InteractionsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cognito-idp:ListUsers
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        SearchUsers:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/users/search
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          USERS_TABLE: !Ref UsersTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+
+  PublicProfileFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Handles getting public user profiles"
+      CodeUri: src/
+      Handler: handlers.public_users.get_public_profile_handler
+      Timeout: 15
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref InteractionsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cognito-idp:ListUsers
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        GetPublicProfile:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /api/users/{user_id}
+            Method: get
+            Auth:
+              Authorizer: NONE
+      Environment:
+        Variables:
+          USERS_TABLE: !Ref UsersTable
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          INTERACTIONS_TABLE: !Ref InteractionsTable
+          COGNITO_USER_POOL_ID: !Ref UserPool
+
+  # Reports: Expert Activity
+  ExpertActivityReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns per-expert review counts and average review time"
+      CodeUri: src/
+      Handler: handlers.expert_activity_report.lambda_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        GetExpertActivityReport:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/expert-activity
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  # Reports: Dataset Quality
+  DatasetQualityReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns dataset growth, merge/reject ratio, class distribution"
+      CodeUri: src/
+      Handler: handlers.dataset_quality_report.lambda_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        GetDatasetQualityReport:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/dataset-quality
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  # Reports: Moderation Efficiency
+  ModerationEfficiencyReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns moderation resolution time and appeal outcomes"
+      CodeUri: src/
+      Handler: handlers.moderation_efficiency_report.lambda_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref ReportEventsTable
+      Events:
+        GetModerationEfficiencyReport:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/moderation-efficiency
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+          REPORT_EVENTS_TABLE: !Ref ReportEventsTable
+
+  # Reports: Export Submissions
+  SubmissionExportDataFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns full submission list for CSV export"
+      CodeUri: src/
+      Handler: handlers.submission_export_data.lambda_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SubmissionsTable
+      Events:
+        ExportSubmissions:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/export/submissions
+            Method: get
+      Environment:
+        Variables:
+          SUBMISSIONS_TABLE: !Ref SubmissionsTable
+
+  # Reports: Export Audit Logs
+  AuditLogExportDataFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: "Returns filtered audit logs for CSV export"
+      CodeUri: src/
+      Handler: handlers.audit_log_export_data.lambda_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref AdminLogsTable
+      Events:
+        ExportAuditLogs:
+          Type: Api
+          Properties:
+            RestApiId: !Ref PlantApi
+            Path: /admin/reports/export/audit-logs
+            Method: get
+      Environment:
+        Variables:
+          AUDIT_LOGS_TABLE: !Ref AdminLogsTable
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL for Prod stage"
+    Value: !Sub "https://${PlantApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
+  UserPoolId:
+    Description: "Cognito User Pool ID"
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: "Cognito User Pool Client ID"
+    Value: !Ref UserPoolClient
