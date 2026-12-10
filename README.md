@@ -8,7 +8,7 @@ An offline-first toxic plant identification and botanical safety triage applicat
 
 - **`mobile/`** — Flutter application (Android & iOS)
   - Real-time camera & gallery plant identification running **100% on-device via EfficientNet-B0 TFLite** (`mobile/assets/model/plant_classifier.tflite`).
-  - Offline toxicology lookup, first-aid protocols, local scan history, and community forum.
+  - Offline toxicology lookup, first-aid protocols, local scans history, and community forum.
 - **`backend/`** — AWS SAM serverless backend (Python 3.11)
   - Amazon API Gateway (REST API with Cognito JWT Authorizer and stage throttling)
   - AWS Lambda handlers (plant catalog, submissions, comments, moderation, expert review, GBIF taxonomy verification)
