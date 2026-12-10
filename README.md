@@ -61,7 +61,7 @@ npm run dev
 
 
 
-## Project Team
+## PlanToxiFind Members
 
 Developers
 
