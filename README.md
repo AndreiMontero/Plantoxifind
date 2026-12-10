@@ -59,3 +59,7 @@ npm run dev
 - `clean_dataset.py` — Filters corrupted, low-resolution, blurry, blank, or duplicate plant images.
 - `ai_clean_dataset.py` — Uses EfficientNet-B0 feature embeddings and cosine similarity to quarantine visual outliers before training.
 
+
+
+
+.
